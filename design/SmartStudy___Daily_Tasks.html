@@ -1,0 +1,733 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartStudy — Daily Tasks</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0c4532caa82cef2a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#004AC6',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#EEEFFF',
+        'primary-soft': '#EEF0FF',
+        'on-primary-soft': '#002A78',
+        'secondary': '#712AE2',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#8A4CFC',
+        'on-secondary-container': '#FFFBFF',
+        'secondary-soft': '#F7EDFF',
+        'on-secondary-soft': '#3F008E',
+        'tertiary': '#4338D9',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#5D55F3',
+        'on-tertiary-container': '#F2EEFF',
+        'background': '#FFFFFF',
+        'on-background': '#0B1C30',
+        'surface': '#F8F9FF',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E5EEFF',
+        'surface-container-high': '#DCE9FF',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#DFE1F4',
+        'on-surface-variant': '#434655',
+        'outline': '#737686',
+        'outline-variant': '#C3C6D7',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#002109',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#2F1500',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Mobile Backdrop -->
+    <div id="mobile-sidebar-backdrop" class="fixed inset-0 bg-on-surface/40 z-30 lg:hidden hidden" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="app-sidebar" aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-40 w-64 min-h-screen bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between p-gutter-lg transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <a href="../dashboard/SmartStudyDashboard.html" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+            </span>
+            <span class="flex flex-col">
+              <span class="font-headline text-title-lg text-on-surface leading-none">SmartStudy</span>
+              <span class="font-label text-label-md text-secondary">AI Study Planner</span>
+            </span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Nav Links (from Component Kit: list-interactive) -->
+        <nav aria-label="Main menu">
+          <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="flex flex-col gap-gutter-xs">
+            <li>
+              <a href="../dashboard/SmartStudyDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+                <span data-design-text-token="label-lg">Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="../subjects/MySubjects.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+                <span data-design-text-token="label-lg">My Subjects</span>
+              </a>
+            </li>
+            <li>
+              <a href="../timetable/AITimetable.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-secondary-soft hover:text-on-secondary-soft font-label text-label-lg transition-colors duration-state-change">
+                <span class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">auto_awesome</span>
+                  <span data-design-text-token="label-lg">AI Timetable</span>
+                </span>
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-xs rounded-full bg-secondary-soft text-on-secondary-soft font-label text-label-md tabular-nums">
+                  <span data-design-text-token="label-md">4</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="#daily-tasks" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-soft text-on-primary-soft font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">task_alt</span>
+                <span data-design-text-token="label-lg">Daily Tasks</span>
+              </a>
+            </li>
+            <li>
+              <a href="#progress-tracker" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">trending_up</span>
+                <span data-design-text-token="label-lg">Progress Tracker</span>
+              </a>
+            </li>
+            <li>
+              <a href="#exam-countdown" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_upcoming</span>
+                <span data-design-text-token="label-lg">Exam Countdown</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Student Profile Footer -->
+      <div class="pt-gutter-md border-t border-outline-variant flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-full bg-secondary-soft text-on-secondary-soft flex items-center justify-center font-label text-label-lg shrink-0">
+          SK
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-lg text-on-surface">Sanjay Kumar</span>
+          <span class="font-body text-body-md text-on-surface-variant">B.Tech CSE · Sem 3</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Mobile Sticky Header -->
+      <header class="lg:hidden sticky top-0 z-20 bg-surface-container-lowest border-b border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="open-sidebar-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <span class="font-headline text-title-lg text-on-surface">SmartStudy</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-full bg-secondary-soft text-on-secondary-soft flex items-center justify-center font-label text-label-md">SK</span>
+        </div>
+      </header>
+
+      <main class="flex-1 w-full max-w-7xl mx-auto p-gutter-md md:p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Page Header -->
+        <section aria-labelledby="tasks-page-heading" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-variant">B.Tech CSE · Semester 3 · Friday, Dec 11</span>
+            <h1 id="tasks-page-heading" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface">Daily Tasks</h1>
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">Plan your daily study blocks, assignments, revision sessions, and lab practice.</p>
+          </div>
+
+          <button id="focus-add-task-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="self-start sm:self-center inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-primary text-on-primary rounded font-label text-label-lg hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Add New Task</span>
+          </button>
+        </section>
+
+        <!-- Daily Completion Progress Bar -->
+        <section aria-labelledby="progress-heading" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 id="progress-heading" class="font-title text-title-lg text-on-surface">Daily completion progress</h2>
+              <p id="progress-summary-text" class="font-body text-body-md text-on-surface-variant tabular-nums">2 of 5 tasks completed today</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span id="pending-pill" class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-soft text-on-secondary-soft font-label text-label-md tabular-nums">3 Pending</span>
+              <span id="progress-pct-text" class="font-headline text-headline-md text-primary tabular-nums">40%</span>
+            </div>
+          </div>
+          <div class="w-full h-3 rounded-full bg-surface-container overflow-hidden">
+            <div id="daily-progress-bar" class="h-full rounded-full bg-primary transition-all duration-surface-enter" style="width: 40%;"></div>
+          </div>
+        </section>
+
+        <!-- Task Input / Add & Edit Form -->
+        <section aria-labelledby="task-form-heading" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 id="task-form-heading" class="font-title text-title-lg text-on-surface">Create a study task</h2>
+            <button id="cancel-edit-btn" type="button" hidden class="font-label text-label-md text-on-surface-variant hover:text-on-surface">Cancel edit</button>
+          </header>
+
+          <form id="task-form" class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
+            <input type="hidden" id="edit-task-id" value>
+
+            <div class="md:col-span-5 flex flex-col gap-gutter-xs">
+              <label for="task-title-input" class="font-label text-label-md text-on-surface">Task title</label>
+              <input id="task-title-input" type="text" required placeholder="e.g., Practice Dijkstra &amp; Bellman-Ford problems" class="w-full px-gutter-md py-gutter-sm bg-surface border border-outline-variant rounded-md font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+
+            <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+              <label for="task-subject-select" class="font-label text-label-md text-on-surface">Subject</label>
+              <select id="task-subject-select" class="w-full px-gutter-md py-gutter-sm bg-surface border border-outline-variant rounded-md font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="Data Structures and Algorithms">Data Structures and Algorithms</option>
+                <option value="Computer Organization">Computer Organization</option>
+                <option value="Engineering Mathematics III">Engineering Mathematics III</option>
+                <option value="Analog and Digital Electronics">Analog and Digital Electronics</option>
+                <option value="Economics for Engineers">Economics for Engineers</option>
+              </select>
+            </div>
+
+            <div class="md:col-span-3 flex flex-col gap-gutter-xs">
+              <label for="task-category-select" class="font-label text-label-md text-on-surface">Category</label>
+              <select id="task-category-select" class="w-full px-gutter-md py-gutter-sm bg-surface border border-outline-variant rounded-md font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="Study">Study</option>
+                <option value="Revision">Revision</option>
+                <option value="Assignment">Assignment</option>
+                <option value="Practice">Practice</option>
+              </select>
+            </div>
+
+            <div class="md:col-span-3 flex flex-col gap-gutter-xs">
+              <label for="task-priority-select" class="font-label text-label-md text-on-surface">Priority</label>
+              <select id="task-priority-select" class="w-full px-gutter-md py-gutter-sm bg-surface border border-outline-variant rounded-md font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+
+            <div class="md:col-span-3 flex flex-col gap-gutter-xs">
+              <label for="task-date-input" class="font-label text-label-md text-on-surface">Due date</label>
+              <input id="task-date-input" type="date" value="2026-12-11" required class="w-full px-gutter-md py-gutter-sm bg-surface border border-outline-variant rounded-md font-mono text-mono-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+
+            <div class="md:col-span-3 flex flex-col gap-gutter-xs">
+              <label for="task-time-input" class="font-label text-label-md text-on-surface">Due time</label>
+              <input id="task-time-input" type="time" value="19:00" required class="w-full px-gutter-md py-gutter-sm bg-surface border border-outline-variant rounded-md font-mono text-mono-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+
+            <div class="md:col-span-3 flex">
+              <button id="submit-task-btn" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm bg-primary text-on-primary rounded font-label text-label-lg hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_task</span>
+                <span id="submit-task-label">Add Task</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Tabs & Task List -->
+        <section aria-labelledby="task-list-heading" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pb-gutter-sm border-b border-outline-variant">
+            <h2 id="task-list-heading" class="font-headline text-headline-md text-on-surface">Study task list</h2>
+
+            <!-- Filter Tabs: All Tasks, Pending, Completed -->
+            <div role="tablist" aria-label="Filter tasks" class="inline-flex p-gutter-xs rounded-md bg-surface border border-outline-variant gap-gutter-xs self-start sm:self-auto">
+              <button type="button" role="tab" aria-selected="true" data-filter="all" class="task-tab px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">All Tasks (<span id="count-all" class="tabular-nums">5</span>)</button>
+              <button type="button" role="tab" aria-selected="false" data-filter="pending" class="task-tab px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Pending (<span id="count-pending" class="tabular-nums">3</span>)</button>
+              <button type="button" role="tab" aria-selected="false" data-filter="completed" class="task-tab px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Completed (<span id="count-completed" class="tabular-nums">2</span>)</button>
+            </div>
+          </header>
+
+          <ul id="tasks-list" class="flex flex-col gap-gutter-sm">
+
+            <!-- Task 1 (Completed) -->
+            <li class="task-row flex flex-col md:flex-row md:items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-surface border border-outline-variant" data-task-id="1" data-completed="true" data-title="Implement AVL Tree Rotations &amp; Dry Run 5 Cases" data-subject="Data Structures and Algorithms" data-category="Practice" data-priority="High" data-date="2026-12-11" data-time="17:30">
+              <div class="flex items-start gap-gutter-md min-w-0">
+                <button type="button" aria-pressed="true" aria-label="Mark task incomplete" class="task-checkbox mt-0.5 w-6 h-6 rounded-sm bg-success text-on-success flex items-center justify-center shrink-0 transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                </button>
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <span class="task-title font-title text-title-md text-on-surface-variant line-through">Implement AVL Tree Rotations &amp; Dry Run 5 Cases</span>
+                  <div class="flex flex-wrap items-center gap-gutter-xs">
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-soft text-on-primary-soft font-label text-label-md">Data Structures and Algorithms</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-soft text-on-secondary-soft font-label text-label-md">Practice</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-md">High</span>
+                    <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">Dec 11 · 05:30 PM</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0 self-end md:self-center">
+                <button type="button" class="edit-task-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-primary hover:bg-primary-soft font-label text-label-md">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">edit</span>
+                  <span>Edit</span>
+                </button>
+                <button type="button" class="delete-task-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-error hover:bg-error-container font-label text-label-md">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">delete</span>
+                  <span>Delete</span>
+                </button>
+              </div>
+            </li>
+
+            <!-- Task 2 (Pending) -->
+            <li class="task-row flex flex-col md:flex-row md:items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant" data-task-id="2" data-completed="false" data-title="Revise Pipelining Hazards &amp; Cache Mapping Formulas" data-subject="Computer Organization" data-category="Revision" data-priority="High" data-date="2026-12-11" data-time="19:30">
+              <div class="flex items-start gap-gutter-md min-w-0">
+                <button type="button" aria-pressed="false" aria-label="Mark task complete" class="task-checkbox mt-0.5 w-6 h-6 rounded-sm border-2 border-outline bg-surface-container-lowest text-on-success flex items-center justify-center shrink-0 hover:border-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-md hidden" aria-hidden="true">check</span>
+                </button>
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <span class="task-title font-title text-title-md text-on-surface">Revise Pipelining Hazards &amp; Cache Mapping Formulas</span>
+                  <div class="flex flex-wrap items-center gap-gutter-xs">
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-soft text-on-primary-soft font-label text-label-md">Computer Organization</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-soft text-on-secondary-soft font-label text-label-md">Revision</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-md">High</span>
+                    <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">Dec 11 · 07:30 PM</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0 self-end md:self-center">
+                <button type="button" class="edit-task-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-primary hover:bg-primary-soft font-label text-label-md">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">edit</span>
+                  <span>Edit</span>
+                </button>
+                <button type="button" class="delete-task-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-error hover:bg-error-container font-label text-label-md">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">delete</span>
+                  <span>Delete</span>
+                </button>
+              </div>
+            </li>
+
+            <!-- Task 3 (Pending) -->
+            <li class="task-row flex flex-col md:flex-row md:items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant" data-task-id="3" data-completed="false" data-title="Complete Laplace Transform Tutorial Sheet 4" data-subject="Engineering Mathematics III" data-category="Assignment" data-priority="Medium" data-date="2026-12-11" data-time="21:00">
+              <div class="flex items-start gap-gutter-md min-w-0">
+                <button type="button" aria-pressed="false" aria-label="Mark task complete" class="task-checkbox mt-0.5 w-6 h-6 rounded-sm border-2 border-outline bg-surface-container-lowest text-on-success flex items-center justify-center shrink-0 hover:border-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-md hidden" aria-hidden="true">check</span>
+                </button>
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <span class="task-title font-title text-title-md text-on-surface">Complete Laplace Transform Tutorial Sheet 4</span>
+                  <div class="flex flex-wrap items-center gap-gutter-xs">
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-soft text-on-primary-soft font-label text-label-md">Engineering Mathematics III</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-soft text-on-secondary-soft font-label text-label-md">Assignment</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Medium</span>
+                    <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">Dec 11 · 09:00 PM</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0 self-end md:self-center">
+                <button type="button" class="edit-task-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-primary hover:bg-primary-soft font-label text-label-md">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">edit</span>
+                  <span>Edit</span>
+                </button>
+                <button type="button" class="delete-task-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-error hover:bg-error-container font-label text-label-md">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">delete</span>
+                  <span>Delete</span>
+                </button>
+              </div>
+            </li>
+
+            <!-- Task 4 (Pending) -->
+            <li class="task-row flex flex-col md:flex-row md:items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant" data-task-id="4" data-completed="false" data-title="Solve K-Map Minimization &amp; Op-Amp Numericals" data-subject="Analog and Digital Electronics" data-category="Study" data-priority="Medium" data-date="2026-12-12" data-time="10:00">
+              <div class="flex items-start gap-gutter-md min-w-0">
+                <button type="button" aria-pressed="false" aria-label="Mark task complete" class="task-checkbox mt-0.5 w-6 h-6 rounded-sm border-2 border-outline bg-surface-container-lowest text-on-success flex items-center justify-center shrink-0 hover:border-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-md hidden" aria-hidden="true">check</span>
+                </button>
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <span class="task-title font-title text-title-md text-on-surface">Solve K-Map Minimization &amp; Op-Amp Numericals</span>
+                  <div class="flex flex-wrap items-center gap-gutter-xs">
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-soft text-on-primary-soft font-label text-label-md">Analog and Digital Electronics</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-soft text-on-secondary-soft font-label text-label-md">Study</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Medium</span>
+                    <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">Dec 12 · 10:00 AM</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0 self-end md:self-center">
+                <button type="button" class="edit-task-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-primary hover:bg-primary-soft font-label text-label-md">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">edit</span>
+                  <span>Edit</span>
+                </button>
+                <button type="button" class="delete-task-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-error hover:bg-error-container font-label text-label-md">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">delete</span>
+                  <span>Delete</span>
+                </button>
+              </div>
+            </li>
+
+            <!-- Task 5 (Completed) -->
+            <li class="task-row flex flex-col md:flex-row md:items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-surface border border-outline-variant" data-task-id="5" data-completed="true" data-title="Summarize Elasticity &amp; Cost-Volume-Profit Notes" data-subject="Economics for Engineers" data-category="Revision" data-priority="Low" data-date="2026-12-11" data-time="14:00">
+              <div class="flex items-start gap-gutter-md min-w-0">
+                <button type="button" aria-pressed="true" aria-label="Mark task incomplete" class="task-checkbox mt-0.5 w-6 h-6 rounded-sm bg-success text-on-success flex items-center justify-center shrink-0 transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                </button>
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <span class="task-title font-title text-title-md text-on-surface-variant line-through">Summarize Elasticity &amp; Cost-Volume-Profit Notes</span>
+                  <div class="flex flex-wrap items-center gap-gutter-xs">
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-soft text-on-primary-soft font-label text-label-md">Economics for Engineers</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-soft text-on-secondary-soft font-label text-label-md">Revision</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-md">Low</span>
+                    <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">Dec 11 · 02:00 PM</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0 self-end md:self-center">
+                <button type="button" class="edit-task-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-primary hover:bg-primary-soft font-label text-label-md">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">edit</span>
+                  <span>Edit</span>
+                </button>
+                <button type="button" class="delete-task-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-error hover:bg-error-container font-label text-label-md">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">delete</span>
+                  <span>Delete</span>
+                </button>
+              </div>
+            </li>
+
+          </ul>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('mobile-sidebar-backdrop');
+      const openBtn = document.getElementById('open-sidebar-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      const list = document.getElementById('tasks-list');
+      const form = document.getElementById('task-form');
+      const titleInput = document.getElementById('task-title-input');
+      const subjectSelect = document.getElementById('task-subject-select');
+      const categorySelect = document.getElementById('task-category-select');
+      const prioritySelect = document.getElementById('task-priority-select');
+      const dateInput = document.getElementById('task-date-input');
+      const timeInput = document.getElementById('task-time-input');
+      const editIdInput = document.getElementById('edit-task-id');
+      const formHeading = document.getElementById('task-form-heading');
+      const submitLabel = document.getElementById('submit-task-label');
+      const cancelEditBtn = document.getElementById('cancel-edit-btn');
+      const focusAddBtn = document.getElementById('focus-add-task-btn');
+
+      let activeFilter = 'all';
+
+      if (focusAddBtn && titleInput) {
+        focusAddBtn.addEventListener('click', function () {
+          titleInput.focus();
+          titleInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
+
+      function formatDueLabel(dateStr, timeStr) {
+        const parts = (dateStr || '2026-12-11').split('-');
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const mName = months[(parseInt(parts[1], 10) || 12) - 1] || 'Dec';
+        const dayNum = parseInt(parts[2], 10) || 11;
+        const tParts = (timeStr || '19:00').split(':');
+        const h24 = parseInt(tParts[0], 10) || 0;
+        const min = tParts[1] || '00';
+        const suffix = h24 >= 12 ? 'PM' : 'AM';
+        const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+        return mName + ' ' + dayNum + ' · ' + String(h12).padStart(2, '0') + ':' + min + ' ' + suffix;
+      }
+
+      function priorityClasses(p) {
+        if (p === 'High') return 'bg-error-container text-on-error-container';
+        if (p === 'Medium') return 'bg-warning-container text-on-warning-container';
+        return 'bg-surface-container-low text-on-surface-variant';
+      }
+
+      function refreshStatsAndFilter() {
+        const rows = Array.from(list.querySelectorAll('.task-row'));
+        const total = rows.length;
+        const completed = rows.filter(function (r) { return r.dataset.completed === 'true'; }).length;
+        const pending = total - completed;
+        const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+        document.getElementById('count-all').textContent = String(total);
+        document.getElementById('count-pending').textContent = String(pending);
+        document.getElementById('count-completed').textContent = String(completed);
+        document.getElementById('progress-summary-text').textContent = completed + ' of ' + total + ' tasks completed today';
+        document.getElementById('pending-pill').textContent = pending + ' Pending';
+        document.getElementById('progress-pct-text').textContent = pct + '%';
+        document.getElementById('daily-progress-bar').style.width = pct + '%';
+
+        rows.forEach(function (r) {
+          const isDone = r.dataset.completed === 'true';
+          if (activeFilter === 'all') r.hidden = false;
+          else if (activeFilter === 'pending') r.hidden = isDone;
+          else r.hidden = !isDone;
+        });
+      }
+
+      document.querySelectorAll('.task-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeFilter = tab.dataset.filter || 'all';
+          document.querySelectorAll('.task-tab').forEach(function (t) {
+            const isActive = t === tab;
+            t.setAttribute('aria-selected', String(isActive));
+            t.classList.toggle('bg-primary', isActive);
+            t.classList.toggle('text-on-primary', isActive);
+            t.classList.toggle('text-on-surface-variant', !isActive);
+          });
+          refreshStatsAndFilter();
+        });
+      });
+
+      function resetForm() {
+        editIdInput.value = '';
+        form.reset();
+        dateInput.value = '2026-12-11';
+        timeInput.value = '19:00';
+        prioritySelect.value = 'Medium';
+        formHeading.textContent = 'Create a study task';
+        submitLabel.textContent = 'Add Task';
+        cancelEditBtn.hidden = true;
+      }
+
+      if (cancelEditBtn) cancelEditBtn.addEventListener('click', resetForm);
+
+      list.addEventListener('click', function (e) {
+        const checkbox = e.target.closest('.task-checkbox');
+        if (checkbox) {
+          const row = checkbox.closest('.task-row');
+          const nextDone = row.dataset.completed !== 'true';
+          row.dataset.completed = String(nextDone);
+          checkbox.setAttribute('aria-pressed', String(nextDone));
+          const icon = checkbox.querySelector('.material-symbols-outlined');
+          const titleEl = row.querySelector('.task-title');
+
+          if (nextDone) {
+            checkbox.classList.remove('border-2', 'border-outline', 'bg-surface-container-lowest');
+            checkbox.classList.add('bg-success');
+            if (icon) icon.classList.remove('hidden');
+            if (titleEl) titleEl.classList.add('line-through', 'text-on-surface-variant');
+            row.classList.remove('bg-surface-container-lowest');
+            row.classList.add('bg-surface');
+          } else {
+            checkbox.classList.add('border-2', 'border-outline', 'bg-surface-container-lowest');
+            checkbox.classList.remove('bg-success');
+            if (icon) icon.classList.add('hidden');
+            if (titleEl) titleEl.classList.remove('line-through', 'text-on-surface-variant');
+            row.classList.add('bg-surface-container-lowest');
+            row.classList.remove('bg-surface');
+          }
+          refreshStatsAndFilter();
+          return;
+        }
+
+        const editBtn = e.target.closest('.edit-task-btn');
+        if (editBtn) {
+          const row = editBtn.closest('.task-row');
+          editIdInput.value = row.dataset.taskId;
+          titleInput.value = row.dataset.title || '';
+          subjectSelect.value = row.dataset.subject || 'Data Structures and Algorithms';
+          categorySelect.value = row.dataset.category || 'Study';
+          prioritySelect.value = row.dataset.priority || 'Medium';
+          dateInput.value = row.dataset.date || '2026-12-11';
+          timeInput.value = row.dataset.time || '19:00';
+          formHeading.textContent = 'Edit study task';
+          submitLabel.textContent = 'Save Changes';
+          cancelEditBtn.hidden = false;
+          titleInput.focus();
+          return;
+        }
+
+        const delBtn = e.target.closest('.delete-task-btn');
+        if (delBtn) {
+          const row = delBtn.closest('.task-row');
+          if (row) {
+            row.remove();
+            refreshStatsAndFilter();
+          }
+        }
+      });
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const title = titleInput.value.trim();
+          const subject = subjectSelect.value;
+          const category = categorySelect.value;
+          const priority = prioritySelect.value;
+          const dateVal = dateInput.value;
+          const timeVal = timeInput.value;
+          const dueText = formatDueLabel(dateVal, timeVal);
+
+          const existingId = editIdInput.value;
+          if (existingId) {
+            const row = list.querySelector('[data-task-id="' + existingId + '"]');
+            if (row) {
+              row.dataset.title = title;
+              row.dataset.subject = subject;
+              row.dataset.category = category;
+              row.dataset.priority = priority;
+              row.dataset.date = dateVal;
+              row.dataset.time = timeVal;
+              row.querySelector('.task-title').textContent = title;
+              const pills = row.querySelectorAll('.flex-wrap > span');
+              if (pills[0]) pills[0].textContent = subject;
+              if (pills[1]) pills[1].textContent = category;
+              if (pills[2]) {
+                pills[2].textContent = priority;
+                pills[2].className = 'px-gutter-sm py-gutter-xs rounded-full font-label text-label-md ' + priorityClasses(priority);
+              }
+              if (pills[3]) pills[3].textContent = dueText;
+            }
+          } else {
+            const template = list.querySelector('.task-row');
+            const newId = String(Date.now());
+            if (template) {
+              const clone = template.cloneNode(true);
+              clone.dataset.taskId = newId;
+              clone.dataset.completed = 'false';
+              clone.dataset.title = title;
+              clone.dataset.subject = subject;
+              clone.dataset.category = category;
+              clone.dataset.priority = priority;
+              clone.dataset.date = dateVal;
+              clone.dataset.time = timeVal;
+              clone.classList.remove('bg-surface');
+              clone.classList.add('bg-surface-container-lowest');
+              const cb = clone.querySelector('.task-checkbox');
+              cb.setAttribute('aria-pressed', 'false');
+              cb.classList.add('border-2', 'border-outline', 'bg-surface-container-lowest');
+              cb.classList.remove('bg-success');
+              cb.querySelector('.material-symbols-outlined').classList.add('hidden');
+              const titleEl = clone.querySelector('.task-title');
+              titleEl.textContent = title;
+              titleEl.classList.remove('line-through', 'text-on-surface-variant');
+              const pills = clone.querySelectorAll('.flex-wrap > span');
+              if (pills[0]) pills[0].textContent = subject;
+              if (pills[1]) pills[1].textContent = category;
+              if (pills[2]) {
+                pills[2].textContent = priority;
+                pills[2].className = 'px-gutter-sm py-gutter-xs rounded-full font-label text-label-md ' + priorityClasses(priority);
+              }
+              if (pills[3]) pills[3].textContent = dueText;
+              list.prepend(clone);
+            }
+          }
+          resetForm();
+          refreshStatsAndFilter();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

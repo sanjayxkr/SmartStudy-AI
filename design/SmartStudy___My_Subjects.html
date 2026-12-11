@@ -1,0 +1,748 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartStudy — My Subjects</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0c4532caa82cef2a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#004AC6',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#EEEFFF',
+        'primary-soft': '#EEF0FF',
+        'on-primary-soft': '#002A78',
+        'secondary': '#712AE2',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#8A4CFC',
+        'on-secondary-container': '#FFFBFF',
+        'secondary-soft': '#F7EDFF',
+        'on-secondary-soft': '#3F008E',
+        'tertiary': '#4338D9',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#5D55F3',
+        'on-tertiary-container': '#F2EEFF',
+        'background': '#FFFFFF',
+        'on-background': '#0B1C30',
+        'surface': '#F8F9FF',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E5EEFF',
+        'surface-container-high': '#DCE9FF',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#DFE1F4',
+        'on-surface-variant': '#434655',
+        'outline': '#737686',
+        'outline-variant': '#C3C6D7',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#002109',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#2F1500',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Mobile Backdrop -->
+    <div id="mobile-sidebar-backdrop" class="fixed inset-0 bg-on-surface/40 z-30 lg:hidden hidden" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="app-sidebar" aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-40 w-64 min-h-screen bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between p-gutter-lg transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <a href="../dashboard/SmartStudyDashboard.html" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+            </span>
+            <span class="flex flex-col">
+              <span class="font-headline text-title-lg text-on-surface leading-none">SmartStudy</span>
+              <span class="font-label text-label-md text-secondary">AI Study Planner</span>
+            </span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Nav Links (from Component Kit: list-interactive) -->
+        <nav aria-label="Main menu">
+          <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="flex flex-col gap-gutter-xs">
+            <li>
+              <a href="../dashboard/SmartStudyDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+                <span data-design-text-token="label-lg">Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="#subjects" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-soft text-on-primary-soft font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+                <span data-design-text-token="label-lg">My Subjects</span>
+              </a>
+            </li>
+            <li>
+              <a href="#ai-timetable" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-secondary-soft hover:text-on-secondary-soft font-label text-label-lg transition-colors duration-state-change">
+                <span class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">auto_awesome</span>
+                  <span data-design-text-token="label-lg">AI Timetable</span>
+                </span>
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-xs rounded-full bg-secondary-soft text-on-secondary-soft font-label text-label-md tabular-nums">
+                  <span data-design-text-token="label-md">4</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="#daily-tasks" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">task_alt</span>
+                <span data-design-text-token="label-lg">Daily Tasks</span>
+              </a>
+            </li>
+            <li>
+              <a href="#progress-tracker" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">trending_up</span>
+                <span data-design-text-token="label-lg">Progress Tracker</span>
+              </a>
+            </li>
+            <li>
+              <a href="#exam-countdown" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_upcoming</span>
+                <span data-design-text-token="label-lg">Exam Countdown</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Student Profile Footer -->
+      <div class="pt-gutter-md border-t border-outline-variant flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-full bg-secondary-soft text-on-secondary-soft flex items-center justify-center font-label text-label-lg shrink-0">
+          SK
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-lg text-on-surface">Sanjay Kumar</span>
+          <span class="font-body text-body-md text-on-surface-variant">B.Tech CSE · Sem 3</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Mobile Sticky Header -->
+      <header class="lg:hidden sticky top-0 z-20 bg-surface-container-lowest border-b border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="open-sidebar-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <span class="font-headline text-title-lg text-on-surface">SmartStudy</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-full bg-secondary-soft text-on-secondary-soft flex items-center justify-center font-label text-label-md">SK</span>
+        </div>
+      </header>
+
+      <main class="flex-1 w-full max-w-7xl mx-auto p-gutter-md md:p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Page Header -->
+        <section aria-labelledby="subjects-page-heading" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-variant">B.Tech CSE · Semester 3</span>
+            <h1 id="subjects-page-heading" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface">My Subjects</h1>
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">Track syllabus units, faculty mentors, and topic completion across your semester courses.</p>
+          </div>
+
+          <button id="add-subject-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="self-start sm:self-center inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-primary text-on-primary rounded font-label text-label-lg hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Add New Subject</span>
+          </button>
+        </section>
+
+        <!-- Search & Course Count Bar -->
+        <section aria-label="Filter subjects" class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="relative flex-1 max-w-md">
+            <span class="material-symbols-outlined text-title-lg text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="subject-search-input" type="search" placeholder="Search subjects by name, code, or faculty..." aria-label="Search subjects" class="w-full pl-10 pr-gutter-md py-gutter-sm bg-surface-container-lowest border border-outline-variant rounded-md font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <span id="subject-count-badge" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-primary-soft text-on-primary-soft font-label text-label-md tabular-nums">
+              5 subjects · 25 total units
+            </span>
+          </div>
+        </section>
+
+        <!-- Subjects Grid -->
+        <section aria-label="Enrolled subjects list">
+          <div id="subjects-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch">
+
+            <!-- Subject 1: Data Structures and Algorithms -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-subject-id="1" data-name="Data Structures and Algorithms" data-code="PCC-CS301" data-faculty="Prof. Arvind Kulkarni" data-total="6" data-completed="5" class="subject-card h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="self-start inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-soft text-on-primary-soft font-mono text-mono-md" data-design-text-token="mono-md">PCC-CS301</span>
+                    <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Data Structures and Algorithms</h2>
+                  </div>
+                  <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary-soft text-on-primary-soft shrink-0">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">code</span>
+                  </span>
+                </header>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm text-on-surface-variant">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">person</span>
+                    <span class="font-body text-body-md" data-design-text-token="body-md">Prof. Arvind Kulkarni</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-sm text-on-surface-variant">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">library_books</span>
+                    <span class="font-body text-body-md tabular-nums" data-design-text-token="body-md">6 syllabus units</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-label text-label-md text-on-surface-variant">5 of 6 units completed</span>
+                    <span class="font-label text-label-md text-primary tabular-nums">83%</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+                    <div class="h-full rounded-full bg-primary" style="width: 83%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <button type="button" class="edit-subject-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-primary hover:bg-primary-soft font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">edit</span>
+                  <span data-design-text-token="label-md">Edit</span>
+                </button>
+                <button type="button" class="delete-subject-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-error hover:bg-error-container font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">delete</span>
+                  <span data-design-text-token="label-md">Delete</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Subject 2: Computer Organization -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-subject-id="2" data-name="Computer Organization" data-code="PCC-CS302" data-faculty="Dr. Meenakshi Iyer" data-total="5" data-completed="3" class="subject-card h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md hover:border-secondary transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="self-start inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary-soft text-on-secondary-soft font-mono text-mono-md" data-design-text-token="mono-md">PCC-CS302</span>
+                    <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Computer Organization</h2>
+                  </div>
+                  <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-secondary-soft text-on-secondary-soft shrink-0">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">memory</span>
+                  </span>
+                </header>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm text-on-surface-variant">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">person</span>
+                    <span class="font-body text-body-md" data-design-text-token="body-md">Dr. Meenakshi Iyer</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-sm text-on-surface-variant">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">library_books</span>
+                    <span class="font-body text-body-md tabular-nums" data-design-text-token="body-md">5 syllabus units</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-label text-label-md text-on-surface-variant">3 of 5 units completed</span>
+                    <span class="font-label text-label-md text-secondary tabular-nums">60%</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+                    <div class="h-full rounded-full bg-secondary" style="width: 60%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <button type="button" class="edit-subject-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-primary hover:bg-primary-soft font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">edit</span>
+                  <span data-design-text-token="label-md">Edit</span>
+                </button>
+                <button type="button" class="delete-subject-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-error hover:bg-error-container font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">delete</span>
+                  <span data-design-text-token="label-md">Delete</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Subject 3: Engineering Mathematics III -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-subject-id="3" data-name="Engineering Mathematics III" data-code="BSC301" data-faculty="Dr. Rajeshwari Nair" data-total="5" data-completed="4" class="subject-card h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="self-start inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-soft text-on-primary-soft font-mono text-mono-md" data-design-text-token="mono-md">BSC301</span>
+                    <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Engineering Mathematics III</h2>
+                  </div>
+                  <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary-soft text-on-primary-soft shrink-0">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">functions</span>
+                  </span>
+                </header>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm text-on-surface-variant">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">person</span>
+                    <span class="font-body text-body-md" data-design-text-token="body-md">Dr. Rajeshwari Nair</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-sm text-on-surface-variant">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">library_books</span>
+                    <span class="font-body text-body-md tabular-nums" data-design-text-token="body-md">5 syllabus units</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-label text-label-md text-on-surface-variant">4 of 5 units completed</span>
+                    <span class="font-label text-label-md text-primary tabular-nums">80%</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+                    <div class="h-full rounded-full bg-primary" style="width: 80%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <button type="button" class="edit-subject-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-primary hover:bg-primary-soft font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">edit</span>
+                  <span data-design-text-token="label-md">Edit</span>
+                </button>
+                <button type="button" class="delete-subject-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-error hover:bg-error-container font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">delete</span>
+                  <span data-design-text-token="label-md">Delete</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Subject 4: Analog and Digital Electronics -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-subject-id="4" data-name="Analog and Digital Electronics" data-code="ESC301" data-faculty="Prof. Subhash Chatterjee" data-total="5" data-completed="3" class="subject-card h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md hover:border-secondary transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="self-start inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary-soft text-on-secondary-soft font-mono text-mono-md" data-design-text-token="mono-md">ESC301</span>
+                    <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Analog and Digital Electronics</h2>
+                  </div>
+                  <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-secondary-soft text-on-secondary-soft shrink-0">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">developer_board</span>
+                  </span>
+                </header>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm text-on-surface-variant">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">person</span>
+                    <span class="font-body text-body-md" data-design-text-token="body-md">Prof. Subhash Chatterjee</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-sm text-on-surface-variant">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">library_books</span>
+                    <span class="font-body text-body-md tabular-nums" data-design-text-token="body-md">5 syllabus units</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-label text-label-md text-on-surface-variant">3 of 5 units completed</span>
+                    <span class="font-label text-label-md text-secondary tabular-nums">60%</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+                    <div class="h-full rounded-full bg-secondary" style="width: 60%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <button type="button" class="edit-subject-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-primary hover:bg-primary-soft font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">edit</span>
+                  <span data-design-text-token="label-md">Edit</span>
+                </button>
+                <button type="button" class="delete-subject-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-error hover:bg-error-container font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">delete</span>
+                  <span data-design-text-token="label-md">Delete</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Subject 5: Economics for Engineers -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-subject-id="5" data-name="Economics for Engineers" data-code="HSMC301" data-faculty="Dr. Ananya Deshmukh" data-total="4" data-completed="3" class="subject-card h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="self-start inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-soft text-on-primary-soft font-mono text-mono-md" data-design-text-token="mono-md">HSMC301</span>
+                    <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Economics for Engineers</h2>
+                  </div>
+                  <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary-soft text-on-primary-soft shrink-0">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance</span>
+                  </span>
+                </header>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm text-on-surface-variant">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">person</span>
+                    <span class="font-body text-body-md" data-design-text-token="body-md">Dr. Ananya Deshmukh</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-sm text-on-surface-variant">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">library_books</span>
+                    <span class="font-body text-body-md tabular-nums" data-design-text-token="body-md">4 syllabus units</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-label text-label-md text-on-surface-variant">3 of 4 units completed</span>
+                    <span class="font-label text-label-md text-primary tabular-nums">75%</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+                    <div class="h-full rounded-full bg-primary" style="width: 75%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <button type="button" class="edit-subject-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-primary hover:bg-primary-soft font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">edit</span>
+                  <span data-design-text-token="label-md">Edit</span>
+                </button>
+                <button type="button" class="delete-subject-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-error hover:bg-error-container font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">delete</span>
+                  <span data-design-text-token="label-md">Delete</span>
+                </button>
+              </footer>
+            </article>
+
+          </div>
+
+          <!-- Empty Search State -->
+          <div id="empty-search-state" hidden class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-container-low text-on-surface-variant">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">search_off</span>
+            </span>
+            <h3 class="font-title text-title-lg text-on-surface">No matching subjects</h3>
+            <p class="font-body text-body-md text-on-surface-variant">Try another subject name, course code, or faculty name.</p>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Subject Modal -->
+  <div id="subject-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-on-surface/50">
+    <div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <h2 id="modal-title" class="font-headline text-headline-md text-on-surface">Add New Subject</h2>
+        <button id="close-modal-btn" type="button" aria-label="Close modal" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <form id="subject-form" class="flex flex-col gap-gutter-md">
+        <input type="hidden" id="edit-subject-id" value>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="subject-name-input" class="font-label text-label-md text-on-surface">Subject name</label>
+          <input id="subject-name-input" type="text" required placeholder="e.g., Operating Systems" class="w-full px-gutter-md py-gutter-sm bg-surface border border-outline-variant rounded-md font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="subject-code-input" class="font-label text-label-md text-on-surface">Subject code</label>
+            <input id="subject-code-input" type="text" required placeholder="e.g., PCC-CS401" class="w-full px-gutter-md py-gutter-sm bg-surface border border-outline-variant rounded-md font-mono text-mono-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="subject-faculty-input" class="font-label text-label-md text-on-surface">Faculty name</label>
+            <input id="subject-faculty-input" type="text" required placeholder="e.g., Dr. R. Sharma" class="w-full px-gutter-md py-gutter-sm bg-surface border border-outline-variant rounded-md font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="subject-total-input" class="font-label text-label-md text-on-surface">Total units</label>
+            <input id="subject-total-input" type="number" min="1" max="12" value="5" required class="w-full px-gutter-md py-gutter-sm bg-surface border border-outline-variant rounded-md font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="subject-completed-input" class="font-label text-label-md text-on-surface">Completed units</label>
+            <input id="subject-completed-input" type="number" min="0" max="12" value="0" required class="w-full px-gutter-md py-gutter-sm bg-surface border border-outline-variant rounded-md font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </div>
+
+        <footer class="pt-gutter-sm flex items-center justify-end gap-gutter-sm">
+          <button id="cancel-modal-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-surface-container-low text-on-surface font-label text-label-lg hover:bg-surface-container">Cancel</button>
+          <button type="submit" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container">Save Subject</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('mobile-sidebar-backdrop');
+      const openBtn = document.getElementById('open-sidebar-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      const searchInput = document.getElementById('subject-search-input');
+      const grid = document.getElementById('subjects-grid');
+      const emptyState = document.getElementById('empty-search-state');
+      const countBadge = document.getElementById('subject-count-badge');
+
+      function updateCountBadge() {
+        const cards = Array.from(grid.querySelectorAll('.subject-card'));
+        const visibleCards = cards.filter(function (c) { return !c.hidden; });
+        const totalUnits = visibleCards.reduce(function (sum, c) {
+          return sum + (parseInt(c.dataset.total || '0', 10) || 0);
+        }, 0);
+        const label = visibleCards.length === 1 ? 'subject' : 'subjects';
+        if (countBadge) {
+          countBadge.textContent = visibleCards.length + ' ' + label + ' · ' + totalUnits + ' total units';
+        }
+        if (emptyState) {
+          emptyState.hidden = visibleCards.length > 0;
+        }
+      }
+
+      function filterSubjects() {
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        const cards = grid.querySelectorAll('.subject-card');
+        cards.forEach(function (card) {
+          const name = (card.dataset.name || '').toLowerCase();
+          const code = (card.dataset.code || '').toLowerCase();
+          const faculty = (card.dataset.faculty || '').toLowerCase();
+          const matches = !query || name.includes(query) || code.includes(query) || faculty.includes(query);
+          card.hidden = !matches;
+        });
+        updateCountBadge();
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', filterSubjects);
+      }
+
+      // Modal Add / Edit / Delete
+      const modal = document.getElementById('subject-modal');
+      const modalTitle = document.getElementById('modal-title');
+      const form = document.getElementById('subject-form');
+      const addSubjectBtn = document.getElementById('add-subject-btn');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const cancelModalBtn = document.getElementById('cancel-modal-btn');
+
+      const idInput = document.getElementById('edit-subject-id');
+      const nameInput = document.getElementById('subject-name-input');
+      const codeInput = document.getElementById('subject-code-input');
+      const facultyInput = document.getElementById('subject-faculty-input');
+      const totalInput = document.getElementById('subject-total-input');
+      const completedInput = document.getElementById('subject-completed-input');
+
+      function openModal(card) {
+        if (card) {
+          modalTitle.textContent = 'Edit Subject';
+          idInput.value = card.dataset.subjectId || '';
+          nameInput.value = card.dataset.name || '';
+          codeInput.value = card.dataset.code || '';
+          facultyInput.value = card.dataset.faculty || '';
+          totalInput.value = card.dataset.total || '5';
+          completedInput.value = card.dataset.completed || '0';
+        } else {
+          modalTitle.textContent = 'Add New Subject';
+          idInput.value = '';
+          form.reset();
+          totalInput.value = '5';
+          completedInput.value = '0';
+        }
+        modal.hidden = false;
+      }
+
+      function closeModal() {
+        modal.hidden = true;
+      }
+
+      if (addSubjectBtn) addSubjectBtn.addEventListener('click', function () { openModal(null); });
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+      if (cancelModalBtn) cancelModalBtn.addEventListener('click', closeModal);
+
+      grid.addEventListener('click', function (e) {
+        const editBtn = e.target.closest('.edit-subject-btn');
+        if (editBtn) {
+          const card = editBtn.closest('.subject-card');
+          if (card) openModal(card);
+          return;
+        }
+        const delBtn = e.target.closest('.delete-subject-btn');
+        if (delBtn) {
+          const card = delBtn.closest('.subject-card');
+          if (card) {
+            card.remove();
+            updateCountBadge();
+          }
+        }
+      });
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const name = nameInput.value.trim();
+          const code = codeInput.value.trim().toUpperCase();
+          const faculty = facultyInput.value.trim();
+          const total = Math.max(1, parseInt(totalInput.value, 10) || 5);
+          const completed = Math.min(total, Math.max(0, parseInt(completedInput.value, 10) || 0));
+          const pct = Math.round((completed / total) * 100);
+
+          const existingId = idInput.value;
+          if (existingId) {
+            const card = grid.querySelector('[data-subject-id="' + existingId + '"]');
+            if (card) {
+              card.dataset.name = name;
+              card.dataset.code = code;
+              card.dataset.faculty = faculty;
+              card.dataset.total = String(total);
+              card.dataset.completed = String(completed);
+              card.querySelector('h2').textContent = name;
+              card.querySelector('[data-design-text-token="mono-md"]').textContent = code;
+              const infoSpans = card.querySelectorAll('[data-design-text-token="body-md"]');
+              if (infoSpans[0]) infoSpans[0].textContent = faculty;
+              if (infoSpans[1]) infoSpans[1].textContent = total + ' syllabus units';
+              const progressText = card.querySelector('.tabular-nums.text-primary, .tabular-nums.text-secondary');
+              const progressLabel = card.querySelector('span.text-on-surface-variant');
+              const progressBar = card.querySelector('.h-full.rounded-full');
+              if (progressLabel) progressLabel.textContent = completed + ' of ' + total + ' units completed';
+              if (progressText) progressText.textContent = pct + '%';
+              if (progressBar) progressBar.style.width = pct + '%';
+            }
+          } else {
+            const newId = String(Date.now());
+            const template = grid.querySelector('.subject-card');
+            if (template) {
+              const clone = template.cloneNode(true);
+              clone.dataset.subjectId = newId;
+              clone.dataset.name = name;
+              clone.dataset.code = code;
+              clone.dataset.faculty = faculty;
+              clone.dataset.total = String(total);
+              clone.dataset.completed = String(completed);
+              clone.querySelector('h2').textContent = name;
+              clone.querySelector('[data-design-text-token="mono-md"]').textContent = code;
+              const infoSpans = clone.querySelectorAll('[data-design-text-token="body-md"]');
+              if (infoSpans[0]) infoSpans[0].textContent = faculty;
+              if (infoSpans[1]) infoSpans[1].textContent = total + ' syllabus units';
+              const progressText = clone.querySelector('.tabular-nums.text-primary, .tabular-nums.text-secondary');
+              const progressLabel = clone.querySelector('span.text-on-surface-variant');
+              const progressBar = clone.querySelector('.h-full.rounded-full');
+              if (progressLabel) progressLabel.textContent = completed + ' of ' + total + ' units completed';
+              if (progressText) progressText.textContent = pct + '%';
+              if (progressBar) progressBar.style.width = pct + '%';
+              grid.appendChild(clone);
+            }
+          }
+          closeModal();
+          filterSubjects();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

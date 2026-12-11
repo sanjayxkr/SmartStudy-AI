@@ -1,0 +1,728 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartStudy — AI Study Timetable Generator</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0c4532caa82cef2a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#004AC6',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#EEEFFF',
+        'primary-soft': '#EEF0FF',
+        'on-primary-soft': '#002A78',
+        'secondary': '#712AE2',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#8A4CFC',
+        'on-secondary-container': '#FFFBFF',
+        'secondary-soft': '#F7EDFF',
+        'on-secondary-soft': '#3F008E',
+        'tertiary': '#4338D9',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#5D55F3',
+        'on-tertiary-container': '#F2EEFF',
+        'background': '#FFFFFF',
+        'on-background': '#0B1C30',
+        'surface': '#F8F9FF',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E5EEFF',
+        'surface-container-high': '#DCE9FF',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#DFE1F4',
+        'on-surface-variant': '#434655',
+        'outline': '#737686',
+        'outline-variant': '#C3C6D7',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#002109',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#2F1500',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Mobile Backdrop -->
+    <div id="mobile-sidebar-backdrop" class="fixed inset-0 bg-on-surface/40 z-30 lg:hidden hidden" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="app-sidebar" aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-40 w-64 min-h-screen bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between p-gutter-lg transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <a href="../dashboard/SmartStudyDashboard.html" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+            </span>
+            <span class="flex flex-col">
+              <span class="font-headline text-title-lg text-on-surface leading-none">SmartStudy</span>
+              <span class="font-label text-label-md text-secondary">AI Study Planner</span>
+            </span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Nav Links (from Component Kit: list-interactive) -->
+        <nav aria-label="Main menu">
+          <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="flex flex-col gap-gutter-xs">
+            <li>
+              <a href="../dashboard/SmartStudyDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+                <span data-design-text-token="label-lg">Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="../subjects/MySubjects.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+                <span data-design-text-token="label-lg">My Subjects</span>
+              </a>
+            </li>
+            <li>
+              <a href="#ai-timetable" aria-current="page" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-soft text-on-primary-soft font-label text-label-lg">
+                <span class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">auto_awesome</span>
+                  <span data-design-text-token="label-lg">AI Timetable</span>
+                </span>
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-xs rounded-full bg-secondary-soft text-on-secondary-soft font-label text-label-md tabular-nums">
+                  <span data-design-text-token="label-md">4</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="#daily-tasks" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">task_alt</span>
+                <span data-design-text-token="label-lg">Daily Tasks</span>
+              </a>
+            </li>
+            <li>
+              <a href="#progress-tracker" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">trending_up</span>
+                <span data-design-text-token="label-lg">Progress Tracker</span>
+              </a>
+            </li>
+            <li>
+              <a href="#exam-countdown" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_upcoming</span>
+                <span data-design-text-token="label-lg">Exam Countdown</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Student Profile Footer -->
+      <div class="pt-gutter-md border-t border-outline-variant flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-full bg-secondary-soft text-on-secondary-soft flex items-center justify-center font-label text-label-lg shrink-0">
+          SK
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-lg text-on-surface">Sanjay Kumar</span>
+          <span class="font-body text-body-md text-on-surface-variant">B.Tech CSE · Sem 3</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Mobile Sticky Header -->
+      <header class="lg:hidden sticky top-0 z-20 bg-surface-container-lowest border-b border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="open-sidebar-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <span class="font-headline text-title-lg text-on-surface">SmartStudy</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-full bg-secondary-soft text-on-secondary-soft flex items-center justify-center font-label text-label-md">SK</span>
+        </div>
+      </header>
+
+      <main class="flex-1 w-full max-w-7xl mx-auto p-gutter-md md:p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Page Header -->
+        <section aria-labelledby="timetable-page-heading" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="font-label text-label-md text-on-surface-variant">B.Tech CSE · Semester 3</span>
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary-soft text-on-secondary-soft font-label text-label-md">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-md">Personalized AI</span>
+              </span>
+            </div>
+            <h1 id="timetable-page-heading" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">AI Study Timetable Generator</h1>
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty">Build a balanced study plan around your college lectures, lab hours, and upcoming semester exams.</p>
+          </div>
+        </section>
+
+        <!-- Configuration Form Card -->
+        <section aria-labelledby="config-heading" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 id="config-heading" class="font-headline text-headline-md text-on-surface">Study preferences</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Select your subjects, daily hours, preferred time window, and study days</p>
+            </div>
+          </header>
+
+          <form id="timetable-config-form" class="flex flex-col gap-gutter-lg">
+            <!-- Subject Selection -->
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-lg text-on-surface">Select subjects</span>
+              <div id="subject-selector" class="flex flex-wrap gap-gutter-sm">
+                <label class="subject-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-primary bg-primary-soft text-on-primary-soft font-label text-label-md cursor-pointer select-none">
+                  <input type="checkbox" name="subject" value="PCC-CS301" checked class="sr-only">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                  <span>Data Structures and Algorithms</span>
+                </label>
+                <label class="subject-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-secondary bg-secondary-soft text-on-secondary-soft font-label text-label-md cursor-pointer select-none">
+                  <input type="checkbox" name="subject" value="PCC-CS302" checked class="sr-only">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                  <span>Computer Organization</span>
+                </label>
+                <label class="subject-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-primary bg-primary-soft text-on-primary-soft font-label text-label-md cursor-pointer select-none">
+                  <input type="checkbox" name="subject" value="BSC301" checked class="sr-only">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                  <span>Engineering Mathematics III</span>
+                </label>
+                <label class="subject-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-secondary bg-secondary-soft text-on-secondary-soft font-label text-label-md cursor-pointer select-none">
+                  <input type="checkbox" name="subject" value="ESC301" checked class="sr-only">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                  <span>Analog and Digital Electronics</span>
+                </label>
+                <label class="subject-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-primary bg-primary-soft text-on-primary-soft font-label text-label-md cursor-pointer select-none">
+                  <input type="checkbox" name="subject" value="HSMC301" checked class="sr-only">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                  <span>Economics for Engineers</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Hours & Time Inputs -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="hours-per-day" class="font-label text-label-md text-on-surface">Available study hours / day</label>
+                <input id="hours-per-day" type="number" min="1" max="10" step="0.5" value="4" class="w-full px-gutter-md py-gutter-sm bg-surface border border-outline-variant rounded-md font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="start-time" class="font-label text-label-md text-on-surface">Preferred start time</label>
+                <input id="start-time" type="time" value="18:00" class="w-full px-gutter-md py-gutter-sm bg-surface border border-outline-variant rounded-md font-mono text-mono-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="end-time" class="font-label text-label-md text-on-surface">Preferred end time</label>
+                <input id="end-time" type="time" value="22:30" class="w-full px-gutter-md py-gutter-sm bg-surface border border-outline-variant rounded-md font-mono text-mono-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+            </div>
+
+            <!-- Study Days + Generate CTA -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Select study days</span>
+                <div id="days-selector" class="flex flex-wrap gap-gutter-xs">
+                  <label class="day-chip inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded border border-primary bg-primary text-on-primary font-label text-label-md cursor-pointer select-none">
+                    <input type="checkbox" name="day" value="Monday" checked class="sr-only">
+                    <span>Mon</span>
+                  </label>
+                  <label class="day-chip inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded border border-primary bg-primary text-on-primary font-label text-label-md cursor-pointer select-none">
+                    <input type="checkbox" name="day" value="Tuesday" checked class="sr-only">
+                    <span>Tue</span>
+                  </label>
+                  <label class="day-chip inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded border border-primary bg-primary text-on-primary font-label text-label-md cursor-pointer select-none">
+                    <input type="checkbox" name="day" value="Wednesday" checked class="sr-only">
+                    <span>Wed</span>
+                  </label>
+                  <label class="day-chip inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded border border-primary bg-primary text-on-primary font-label text-label-md cursor-pointer select-none">
+                    <input type="checkbox" name="day" value="Thursday" checked class="sr-only">
+                    <span>Thu</span>
+                  </label>
+                  <label class="day-chip inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded border border-primary bg-primary text-on-primary font-label text-label-md cursor-pointer select-none">
+                    <input type="checkbox" name="day" value="Friday" checked class="sr-only">
+                    <span>Fri</span>
+                  </label>
+                  <label class="day-chip inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded border border-primary bg-primary text-on-primary font-label text-label-md cursor-pointer select-none">
+                    <input type="checkbox" name="day" value="Saturday" checked class="sr-only">
+                    <span>Sat</span>
+                  </label>
+                  <label class="day-chip inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded border border-secondary bg-secondary text-on-secondary font-label text-label-md cursor-pointer select-none">
+                    <input type="checkbox" name="day" value="Sunday" checked class="sr-only">
+                    <span>Sun</span>
+                  </label>
+                </div>
+              </div>
+
+              <button id="generate-timetable-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="self-start md:self-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-primary text-on-primary rounded font-label text-label-lg hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-lg">Generate AI Timetable</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Weekly Timetable Section (Monday to Sunday) -->
+        <section aria-labelledby="weekly-timetable-heading" class="flex flex-col gap-gutter-md">
+          <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h2 id="weekly-timetable-heading" class="font-headline text-headline-md text-on-surface">Weekly timetable (Mon – Sun)</h2>
+                <span id="weekly-hours-pill" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-soft text-on-primary-soft font-label text-label-md tabular-nums">
+                  26.0 hrs planned
+                </span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant">High-priority subjects scheduled earlier in your evening focus window</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+              <button id="regenerate-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm bg-secondary-soft text-on-secondary-soft rounded font-label text-label-lg hover:bg-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">refresh</span>
+                <span data-design-text-token="label-lg">Regenerate Timetable</span>
+              </button>
+              <button id="edit-schedule-btn" type="button" aria-pressed="false" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm bg-surface-container-lowest border border-outline-variant text-on-surface rounded font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit_calendar</span>
+                <span>Edit Schedule</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- 7-Day Timetable Grid -->
+          <div id="timetable-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch">
+
+            <!-- Monday -->
+            <article class="day-card h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md" data-day="Monday">
+              <header class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+                <h3 class="font-title text-title-lg text-on-surface">Monday</h3>
+                <span class="font-label text-label-md text-primary tabular-nums">4h 00m</span>
+              </header>
+              <div class="day-blocks flex flex-col gap-gutter-sm">
+                <div class="schedule-block p-gutter-md rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-mono text-mono-md text-primary tabular-nums">06:00 PM – 08:00 PM</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-soft text-on-primary-soft font-label text-label-md tabular-nums">2h 00m</span>
+                  </div>
+                  <span class="font-title text-title-md text-on-surface">Data Structures and Algorithms</span>
+                </div>
+                <div class="schedule-block p-gutter-md rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-mono text-mono-md text-secondary tabular-nums">08:30 PM – 10:30 PM</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-soft text-on-secondary-soft font-label text-label-md tabular-nums">2h 00m</span>
+                  </div>
+                  <span class="font-title text-title-md text-on-surface">Computer Organization</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Tuesday -->
+            <article class="day-card h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md" data-day="Tuesday">
+              <header class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+                <h3 class="font-title text-title-lg text-on-surface">Tuesday</h3>
+                <span class="font-label text-label-md text-primary tabular-nums">4h 00m</span>
+              </header>
+              <div class="day-blocks flex flex-col gap-gutter-sm">
+                <div class="schedule-block p-gutter-md rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-mono text-mono-md text-primary tabular-nums">06:00 PM – 08:00 PM</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-soft text-on-primary-soft font-label text-label-md tabular-nums">2h 00m</span>
+                  </div>
+                  <span class="font-title text-title-md text-on-surface">Engineering Mathematics III</span>
+                </div>
+                <div class="schedule-block p-gutter-md rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-mono text-mono-md text-secondary tabular-nums">08:30 PM – 10:30 PM</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-soft text-on-secondary-soft font-label text-label-md tabular-nums">2h 00m</span>
+                  </div>
+                  <span class="font-title text-title-md text-on-surface">Analog and Digital Electronics</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Wednesday -->
+            <article class="day-card h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md" data-day="Wednesday">
+              <header class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+                <h3 class="font-title text-title-lg text-on-surface">Wednesday</h3>
+                <span class="font-label text-label-md text-primary tabular-nums">4h 00m</span>
+              </header>
+              <div class="day-blocks flex flex-col gap-gutter-sm">
+                <div class="schedule-block p-gutter-md rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-mono text-mono-md text-primary tabular-nums">06:00 PM – 08:00 PM</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-soft text-on-primary-soft font-label text-label-md tabular-nums">2h 00m</span>
+                  </div>
+                  <span class="font-title text-title-md text-on-surface">Data Structures and Algorithms</span>
+                </div>
+                <div class="schedule-block p-gutter-md rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-mono text-mono-md text-secondary tabular-nums">08:30 PM – 10:30 PM</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-soft text-on-secondary-soft font-label text-label-md tabular-nums">2h 00m</span>
+                  </div>
+                  <span class="font-title text-title-md text-on-surface">Economics for Engineers</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Thursday -->
+            <article class="day-card h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md" data-day="Thursday">
+              <header class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+                <h3 class="font-title text-title-lg text-on-surface">Thursday</h3>
+                <span class="font-label text-label-md text-primary tabular-nums">4h 00m</span>
+              </header>
+              <div class="day-blocks flex flex-col gap-gutter-sm">
+                <div class="schedule-block p-gutter-md rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-mono text-mono-md text-primary tabular-nums">06:00 PM – 08:00 PM</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-soft text-on-primary-soft font-label text-label-md tabular-nums">2h 00m</span>
+                  </div>
+                  <span class="font-title text-title-md text-on-surface">Computer Organization</span>
+                </div>
+                <div class="schedule-block p-gutter-md rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-mono text-mono-md text-secondary tabular-nums">08:30 PM – 10:30 PM</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-soft text-on-secondary-soft font-label text-label-md tabular-nums">2h 00m</span>
+                  </div>
+                  <span class="font-title text-title-md text-on-surface">Engineering Mathematics III</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Friday -->
+            <article class="day-card h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md" data-day="Friday">
+              <header class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+                <h3 class="font-title text-title-lg text-on-surface">Friday</h3>
+                <span class="font-label text-label-md text-primary tabular-nums">4h 00m</span>
+              </header>
+              <div class="day-blocks flex flex-col gap-gutter-sm">
+                <div class="schedule-block p-gutter-md rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-mono text-mono-md text-primary tabular-nums">06:00 PM – 08:00 PM</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-soft text-on-primary-soft font-label text-label-md tabular-nums">2h 00m</span>
+                  </div>
+                  <span class="font-title text-title-md text-on-surface">Analog and Digital Electronics</span>
+                </div>
+                <div class="schedule-block p-gutter-md rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-mono text-mono-md text-secondary tabular-nums">08:30 PM – 10:30 PM</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-soft text-on-secondary-soft font-label text-label-md tabular-nums">2h 00m</span>
+                  </div>
+                  <span class="font-title text-title-md text-on-surface">Data Structures and Algorithms</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Saturday -->
+            <article class="day-card h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md" data-day="Saturday">
+              <header class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+                <h3 class="font-title text-title-lg text-on-surface">Saturday</h3>
+                <span class="font-label text-label-md text-primary tabular-nums">4h 00m</span>
+              </header>
+              <div class="day-blocks flex flex-col gap-gutter-sm">
+                <div class="schedule-block p-gutter-md rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-mono text-mono-md text-primary tabular-nums">06:00 PM – 08:00 PM</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-soft text-on-primary-soft font-label text-label-md tabular-nums">2h 00m</span>
+                  </div>
+                  <span class="font-title text-title-md text-on-surface">Engineering Mathematics III</span>
+                </div>
+                <div class="schedule-block p-gutter-md rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-mono text-mono-md text-secondary tabular-nums">08:30 PM – 10:30 PM</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-soft text-on-secondary-soft font-label text-label-md tabular-nums">2h 00m</span>
+                  </div>
+                  <span class="font-title text-title-md text-on-surface">Economics for Engineers</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Sunday -->
+            <article class="day-card md:col-span-2 xl:col-span-3 bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md" data-day="Sunday">
+              <header class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+                <div class="flex items-center gap-gutter-sm">
+                  <h3 class="font-title text-title-lg text-on-surface">Sunday</h3>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-soft text-on-secondary-soft font-label text-label-md">Weekly Revision &amp; Mock Quiz</span>
+                </div>
+                <span class="font-label text-label-md text-secondary tabular-nums">2h 00m</span>
+              </header>
+              <div class="day-blocks grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div class="schedule-block p-gutter-md rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-mono text-mono-md text-primary tabular-nums">06:00 PM – 07:00 PM</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-soft text-on-primary-soft font-label text-label-md tabular-nums">1h 00m</span>
+                  </div>
+                  <span class="font-title text-title-md text-on-surface">Computer Organization</span>
+                </div>
+                <div class="schedule-block p-gutter-md rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-mono text-mono-md text-secondary tabular-nums">07:15 PM – 08:15 PM</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-soft text-on-secondary-soft font-label text-label-md tabular-nums">1h 00m</span>
+                  </div>
+                  <span class="font-title text-title-md text-on-surface">Analog and Digital Electronics</span>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('mobile-sidebar-backdrop');
+      const openBtn = document.getElementById('open-sidebar-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      // Toggle subject chip styles
+      document.querySelectorAll('.subject-chip input').forEach(function (cb) {
+        cb.addEventListener('change', function () {
+          const label = cb.closest('.subject-chip');
+          const icon = label.querySelector('.material-symbols-outlined');
+          if (cb.checked) {
+            label.classList.add('border-primary', 'bg-primary-soft', 'text-on-primary-soft');
+            label.classList.remove('border-outline-variant', 'bg-surface', 'text-on-surface-variant');
+            if (icon) icon.textContent = 'check';
+          } else {
+            label.classList.remove('border-primary', 'border-secondary', 'bg-primary-soft', 'bg-secondary-soft', 'text-on-primary-soft', 'text-on-secondary-soft');
+            label.classList.add('border-outline-variant', 'bg-surface', 'text-on-surface-variant');
+            if (icon) icon.textContent = 'add';
+          }
+        });
+      });
+
+      // Toggle day chip styles
+      document.querySelectorAll('.day-chip input').forEach(function (cb) {
+        cb.addEventListener('change', function () {
+          const label = cb.closest('.day-chip');
+          if (cb.checked) {
+            label.classList.add('border-primary', 'bg-primary', 'text-on-primary');
+            label.classList.remove('border-outline-variant', 'bg-surface', 'text-on-surface-variant');
+          } else {
+            label.classList.remove('border-primary', 'border-secondary', 'bg-primary', 'bg-secondary', 'text-on-primary', 'text-on-secondary');
+            label.classList.add('border-outline-variant', 'bg-surface', 'text-on-surface-variant');
+          }
+        });
+      });
+
+      const subjectNames = {
+        'PCC-CS301': 'Data Structures and Algorithms',
+        'PCC-CS302': 'Computer Organization',
+        'BSC301': 'Engineering Mathematics III',
+        'ESC301': 'Analog and Digital Electronics',
+        'HSMC301': 'Economics for Engineers'
+      };
+
+      function formatTime12(mins) {
+        const total = ((mins % 1440) + 1440) % 1440;
+        const h24 = Math.floor(total / 60);
+        const m = total % 60;
+        const suffix = h24 >= 12 ? 'PM' : 'AM';
+        const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+        return String(h12).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ' ' + suffix;
+      }
+
+      function formatDuration(mins) {
+        const h = Math.floor(mins / 60);
+        const m = mins % 60;
+        return h + 'h ' + String(m).padStart(2, '0') + 'm';
+      }
+
+      function generateTimetable(shuffleOffset) {
+        const selectedSubjects = Array.from(document.querySelectorAll('input[name="subject"]:checked')).map(function (el) {
+          return subjectNames[el.value] || el.value;
+        });
+        const selectedDays = Array.from(document.querySelectorAll('input[name="day"]:checked')).map(function (el) {
+          return el.value;
+        });
+        const hoursPerDay = Math.max(1, parseFloat(document.getElementById('hours-per-day').value) || 4);
+        const startVal = (document.getElementById('start-time').value || '18:00').split(':');
+        const startMins = (parseInt(startVal[0], 10) || 18) * 60 + (parseInt(startVal[1], 10) || 0);
+
+        let totalWeeklyMins = 0;
+        let idx = shuffleOffset || 0;
+
+        document.querySelectorAll('.day-card').forEach(function (card) {
+          const day = card.dataset.day;
+          const isSelected = selectedDays.includes(day);
+          card.hidden = !isSelected;
+          if (!isSelected || selectedSubjects.length === 0) return;
+
+          const dayMins = day === 'Sunday' ? Math.min(120, Math.round(hoursPerDay * 60)) : Math.round(hoursPerDay * 60);
+          totalWeeklyMins += dayMins;
+
+          const blocksContainer = card.querySelector('.day-blocks');
+          const dayTotalEl = card.querySelector('header span.tabular-nums');
+          if (dayTotalEl) dayTotalEl.textContent = formatDuration(dayMins);
+
+          const blockCount = dayMins >= 180 ? 2 : 1;
+          const blockDur = Math.round(dayMins / blockCount);
+          const breakMins = 30;
+
+          blocksContainer.innerHTML = '';
+          let cursor = startMins;
+          for (let b = 0; b < blockCount; b++) {
+            const subj = selectedSubjects[idx % selectedSubjects.length];
+            idx += 1;
+            const isPurple = b % 2 === 1;
+            const timeClass = isPurple ? 'text-secondary' : 'text-primary';
+            const pillClass = isPurple ? 'bg-secondary-soft text-on-secondary-soft' : 'bg-primary-soft text-on-primary-soft';
+
+            const block = document.createElement('div');
+            block.className = 'schedule-block p-gutter-md rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-xs';
+            block.innerHTML =
+              '<div class="flex items-center justify-between gap-gutter-xs">' +
+              '<span class="font-mono text-mono-md ' + timeClass + ' tabular-nums">' + formatTime12(cursor) + ' – ' + formatTime12(cursor + blockDur) + '</span>' +
+              '<span class="px-gutter-sm py-gutter-xs rounded-full ' + pillClass + ' font-label text-label-md tabular-nums">' + formatDuration(blockDur) + '</span>' +
+              '</div>' +
+              '<span class="font-title text-title-md text-on-surface">' + subj + '</span>';
+            blocksContainer.appendChild(block);
+            cursor += blockDur + breakMins;
+          }
+        });
+
+        const pill = document.getElementById('weekly-hours-pill');
+        if (pill) {
+          pill.textContent = (totalWeeklyMins / 60).toFixed(1) + ' hrs planned';
+        }
+      }
+
+      let rotation = 0;
+      const form = document.getElementById('timetable-config-form');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          rotation += 1;
+          generateTimetable(rotation);
+        });
+      }
+
+      const regenBtn = document.getElementById('regenerate-btn');
+      if (regenBtn) {
+        regenBtn.addEventListener('click', function () {
+          rotation += 2;
+          generateTimetable(rotation);
+        });
+      }
+
+      const editScheduleBtn = document.getElementById('edit-schedule-btn');
+      if (editScheduleBtn) {
+        editScheduleBtn.addEventListener('click', function () {
+          const isEditing = editScheduleBtn.getAttribute('aria-pressed') === 'true';
+          editScheduleBtn.setAttribute('aria-pressed', String(!isEditing));
+          editScheduleBtn.classList.toggle('border-primary', !isEditing);
+          editScheduleBtn.classList.toggle('bg-primary-soft', !isEditing);
+          editScheduleBtn.classList.toggle('text-on-primary-soft', !isEditing);
+          document.querySelectorAll('.schedule-block').forEach(function (blk) {
+            blk.classList.toggle('border-primary', !isEditing);
+          });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

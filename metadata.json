@@ -1,0 +1,6 @@
+{
+  "name": "SmartStudy",
+  "description": "AI Study Planner and semester tracker for managing subjects, daily tasks, exam countdowns, study progress, and personalized AI study timetables.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

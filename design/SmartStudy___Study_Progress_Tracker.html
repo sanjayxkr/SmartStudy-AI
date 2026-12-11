@@ -1,0 +1,701 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartStudy — Study Progress Tracker</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0c4532caa82cef2a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#004AC6',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#EEEFFF',
+        'primary-soft': '#EEF0FF',
+        'on-primary-soft': '#002A78',
+        'secondary': '#712AE2',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#8A4CFC',
+        'on-secondary-container': '#FFFBFF',
+        'secondary-soft': '#F7EDFF',
+        'on-secondary-soft': '#3F008E',
+        'tertiary': '#4338D9',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#5D55F3',
+        'on-tertiary-container': '#F2EEFF',
+        'background': '#FFFFFF',
+        'on-background': '#0B1C30',
+        'surface': '#F8F9FF',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E5EEFF',
+        'surface-container-high': '#DCE9FF',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#DFE1F4',
+        'on-surface-variant': '#434655',
+        'outline': '#737686',
+        'outline-variant': '#C3C6D7',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#002109',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#2F1500',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Mobile Backdrop -->
+    <div id="mobile-sidebar-backdrop" class="fixed inset-0 bg-on-surface/40 z-30 lg:hidden hidden" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="app-sidebar" aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-40 w-64 min-h-screen bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between p-gutter-lg transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <a href="../dashboard/SmartStudyDashboard.html" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+            </span>
+            <span class="flex flex-col">
+              <span class="font-headline text-title-lg text-on-surface leading-none">SmartStudy</span>
+              <span class="font-label text-label-md text-secondary">AI Study Planner</span>
+            </span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Nav Links (from Component Kit: list-interactive) -->
+        <nav aria-label="Main menu">
+          <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="flex flex-col gap-gutter-xs">
+            <li>
+              <a href="../dashboard/SmartStudyDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+                <span data-design-text-token="label-lg">Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="../subjects/MySubjects.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+                <span data-design-text-token="label-lg">My Subjects</span>
+              </a>
+            </li>
+            <li>
+              <a href="../timetable/AITimetable.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-secondary-soft hover:text-on-secondary-soft font-label text-label-lg transition-colors duration-state-change">
+                <span class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">auto_awesome</span>
+                  <span data-design-text-token="label-lg">AI Timetable</span>
+                </span>
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-xs rounded-full bg-secondary-soft text-on-secondary-soft font-label text-label-md tabular-nums">
+                  <span data-design-text-token="label-md">4</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="../tasks/DailyTasks.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">task_alt</span>
+                <span data-design-text-token="label-lg">Daily Tasks</span>
+              </a>
+            </li>
+            <li>
+              <a href="#progress-tracker" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-soft text-on-primary-soft font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">trending_up</span>
+                <span data-design-text-token="label-lg">Progress Tracker</span>
+              </a>
+            </li>
+            <li>
+              <a href="#exam-countdown" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_upcoming</span>
+                <span data-design-text-token="label-lg">Exam Countdown</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Student Profile Footer -->
+      <div class="pt-gutter-md border-t border-outline-variant flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-full bg-secondary-soft text-on-secondary-soft flex items-center justify-center font-label text-label-lg shrink-0">
+          SK
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-lg text-on-surface">Sanjay Kumar</span>
+          <span class="font-body text-body-md text-on-surface-variant">B.Tech CSE · Sem 3</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Mobile Sticky Header -->
+      <header class="lg:hidden sticky top-0 z-20 bg-surface-container-lowest border-b border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="open-sidebar-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <span class="font-headline text-title-lg text-on-surface">SmartStudy</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-full bg-secondary-soft text-on-secondary-soft flex items-center justify-center font-label text-label-md">SK</span>
+        </div>
+      </header>
+
+      <main class="flex-1 w-full max-w-7xl mx-auto p-gutter-md md:p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Page Header -->
+        <section aria-labelledby="progress-page-heading" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-variant">B.Tech CSE · Semester 3 · Analytics</span>
+            <h1 id="progress-page-heading" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface">Study Progress Tracker</h1>
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">Monitor weekly study hours, syllabus completion, task velocity, and daily consistency.</p>
+          </div>
+
+          <div role="group" aria-label="Select week" class="inline-flex p-gutter-xs rounded-md bg-surface border border-outline-variant gap-gutter-xs self-start md:self-center shrink-0">
+            <button type="button" data-week="this" aria-pressed="true" class="week-toggle-btn px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">This Week</button>
+            <button type="button" data-week="last" aria-pressed="false" class="week-toggle-btn px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Last Week</button>
+          </div>
+        </section>
+
+        <!-- Top 4 KPI Cards -->
+        <section aria-label="Key study metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+
+          <!-- Total Study Hours This Week -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Total study hours</h2>
+                <p id="kpi-weekly-hours" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">28.5 hrs</p>
+              </div>
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary-soft text-on-primary-soft shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">schedule</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <span class="font-body text-body-md text-on-surface-variant">This week</span>
+              <span class="font-label text-label-md text-success tabular-nums">+3.2 hrs</span>
+            </div>
+          </article>
+
+          <!-- Overall Syllabus Completion -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Syllabus completion</h2>
+                <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">72%</p>
+              </div>
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-secondary-soft text-on-secondary-soft shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <span class="font-body text-body-md text-on-surface-variant tabular-nums">18 of 25 units</span>
+              <span class="font-label text-label-md text-secondary">5 subjects</span>
+            </div>
+          </article>
+
+          <!-- Completed vs Pending Tasks -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Tasks completed</h2>
+                <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">18 / 24</p>
+              </div>
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-success-container text-on-success-container shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">task_alt</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <span class="font-body text-body-md text-on-surface-variant tabular-nums">6 pending</span>
+              <span class="font-label text-label-md text-primary tabular-nums">75% rate</span>
+            </div>
+          </article>
+
+          <!-- Study Consistency / Streak Tracker -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Study streak</h2>
+                <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">12 days</p>
+              </div>
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-warning-container text-on-warning-container shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_fire_department</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <span class="font-body text-body-md text-on-surface-variant tabular-nums">Best: 19 days</span>
+              <span class="font-label text-label-md text-success">Active</span>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- Middle Row: Daily Study Hours Bar Chart (2 cols) + Tasks & Goals (1 col) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- Daily Study Hours Bar Chart (Monday to Sunday) -->
+          <section aria-labelledby="bar-chart-heading" class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-lg">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 id="bar-chart-heading" class="font-headline text-headline-md text-on-surface">Daily study hours (Mon – Sun)</h2>
+                <p class="font-body text-body-md text-on-surface-variant">Daily target: 4.0 hrs · Peak day: Saturday (5.0 hrs)</p>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-variant">
+                  <span class="w-3 h-3 rounded-sm bg-primary"></span> Weekday
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-variant">
+                  <span class="w-3 h-3 rounded-sm bg-secondary"></span> Weekend
+                </span>
+              </div>
+            </header>
+
+            <!-- Bar Chart Container -->
+            <div class="flex flex-col gap-gutter-sm">
+              <div id="daily-bars-container" class="h-56 grid grid-cols-7 gap-gutter-sm sm:gap-gutter-md items-end pt-gutter-lg pb-gutter-sm border-b border-outline-variant">
+                <!-- Mon -->
+                <div class="flex flex-col items-center justify-end h-full gap-gutter-xs">
+                  <span class="bar-label font-mono text-mono-md text-on-surface tabular-nums">4.2h</span>
+                  <div class="bar-fill w-full max-w-10 rounded-t-md bg-primary transition-all duration-surface-enter" style="height: 70%;"></div>
+                </div>
+                <!-- Tue -->
+                <div class="flex flex-col items-center justify-end h-full gap-gutter-xs">
+                  <span class="bar-label font-mono text-mono-md text-on-surface tabular-nums">3.8h</span>
+                  <div class="bar-fill w-full max-w-10 rounded-t-md bg-primary transition-all duration-surface-enter" style="height: 63%;"></div>
+                </div>
+                <!-- Wed -->
+                <div class="flex flex-col items-center justify-end h-full gap-gutter-xs">
+                  <span class="bar-label font-mono text-mono-md text-on-surface tabular-nums">4.5h</span>
+                  <div class="bar-fill w-full max-w-10 rounded-t-md bg-primary transition-all duration-surface-enter" style="height: 75%;"></div>
+                </div>
+                <!-- Thu -->
+                <div class="flex flex-col items-center justify-end h-full gap-gutter-xs">
+                  <span class="bar-label font-mono text-mono-md text-on-surface tabular-nums">4.0h</span>
+                  <div class="bar-fill w-full max-w-10 rounded-t-md bg-primary transition-all duration-surface-enter" style="height: 67%;"></div>
+                </div>
+                <!-- Fri -->
+                <div class="flex flex-col items-center justify-end h-full gap-gutter-xs">
+                  <span class="bar-label font-mono text-mono-md text-on-surface tabular-nums">4.5h</span>
+                  <div class="bar-fill w-full max-w-10 rounded-t-md bg-primary transition-all duration-surface-enter" style="height: 75%;"></div>
+                </div>
+                <!-- Sat -->
+                <div class="flex flex-col items-center justify-end h-full gap-gutter-xs">
+                  <span class="bar-label font-mono text-mono-md text-secondary tabular-nums">5.0h</span>
+                  <div class="bar-fill w-full max-w-10 rounded-t-md bg-secondary transition-all duration-surface-enter" style="height: 83%;"></div>
+                </div>
+                <!-- Sun -->
+                <div class="flex flex-col items-center justify-end h-full gap-gutter-xs">
+                  <span class="bar-label font-mono text-mono-md text-secondary tabular-nums">2.5h</span>
+                  <div class="bar-fill w-full max-w-10 rounded-t-md bg-secondary transition-all duration-surface-enter" style="height: 42%;"></div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-7 gap-gutter-sm sm:gap-gutter-md text-center">
+                <span class="font-label text-label-md text-on-surface-variant">Mon</span>
+                <span class="font-label text-label-md text-on-surface-variant">Tue</span>
+                <span class="font-label text-label-md text-on-surface-variant">Wed</span>
+                <span class="font-label text-label-md text-on-surface-variant">Thu</span>
+                <span class="font-label text-label-md text-on-surface-variant">Fri</span>
+                <span class="font-label text-label-md text-secondary">Sat</span>
+                <span class="font-label text-label-md text-secondary">Sun</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Tasks Breakdown + Weekly Study Goals & Achievements -->
+          <section aria-labelledby="goals-heading" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-lg">
+            <!-- Completed vs Pending Tasks -->
+            <div class="flex flex-col gap-gutter-sm">
+              <h2 id="goals-heading" class="font-headline text-headline-md text-on-surface">Tasks &amp; weekly goals</h2>
+              <div class="p-gutter-md rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-md text-on-surface">Completed vs Pending</span>
+                  <span class="font-label text-label-md text-success tabular-nums">75% done</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-surface-container overflow-hidden flex">
+                  <div class="h-full bg-success" style="width: 75%;"></div>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-md text-on-surface-variant tabular-nums">18 Completed</span>
+                  <span class="font-body text-body-md text-on-surface-variant tabular-nums">6 Pending</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Weekly Goals & Achievements -->
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-lg text-on-surface">Goals &amp; achievements</span>
+              <ul class="flex flex-col gap-gutter-xs">
+                <li class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-primary-soft text-on-primary-soft">
+                  <span class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">emoji_events</span>
+                    <span class="font-label text-label-md">30-hr weekly study goal</span>
+                  </span>
+                  <span class="font-mono text-mono-md tabular-nums">95%</span>
+                </li>
+                <li class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-secondary-soft text-on-secondary-soft">
+                  <span class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">workspace_premium</span>
+                    <span class="font-label text-label-md">12-day study streak</span>
+                  </span>
+                  <span class="font-label text-label-md">Earned</span>
+                </li>
+                <li class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-success-container text-on-success-container">
+                  <span class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified</span>
+                    <span class="font-label text-label-md">DSA Unit 5 mastered</span>
+                  </span>
+                  <span class="font-label text-label-md">Earned</span>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Subject-wise Progress Cards (All 5 Subjects) -->
+        <section aria-labelledby="subject-progress-heading" class="flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 id="subject-progress-heading" class="font-headline text-headline-md text-on-surface">Subject-wise progress</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Syllabus completion and weekly study hours across all five subjects</p>
+            </div>
+          </header>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+            <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-md text-primary">PCC-CS301</span>
+                  <h3 class="font-title text-title-md text-on-surface">Data Structures and Algorithms</h3>
+                </div>
+                <span class="font-label text-label-md text-primary tabular-nums">83%</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-primary" style="width: 83%;"></div>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-md text-on-surface-variant tabular-nums">5 of 6 units</span>
+                  <span class="font-body text-body-md text-on-surface-variant tabular-nums">8.5 hrs/wk</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-md text-secondary">PCC-CS302</span>
+                  <h3 class="font-title text-title-md text-on-surface">Computer Organization</h3>
+                </div>
+                <span class="font-label text-label-md text-secondary tabular-nums">60%</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-secondary" style="width: 60%;"></div>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-md text-on-surface-variant tabular-nums">3 of 5 units</span>
+                  <span class="font-body text-body-md text-on-surface-variant tabular-nums">6.5 hrs/wk</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-md text-primary">BSC301</span>
+                  <h3 class="font-title text-title-md text-on-surface">Engineering Mathematics III</h3>
+                </div>
+                <span class="font-label text-label-md text-primary tabular-nums">80%</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-primary" style="width: 80%;"></div>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-md text-on-surface-variant tabular-nums">4 of 5 units</span>
+                  <span class="font-body text-body-md text-on-surface-variant tabular-nums">5.5 hrs/wk</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-md text-secondary">ESC301</span>
+                  <h3 class="font-title text-title-md text-on-surface">Analog and Digital Electronics</h3>
+                </div>
+                <span class="font-label text-label-md text-secondary tabular-nums">60%</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-secondary" style="width: 60%;"></div>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-md text-on-surface-variant tabular-nums">3 of 5 units</span>
+                  <span class="font-body text-body-md text-on-surface-variant tabular-nums">4.5 hrs/wk</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-md text-primary">HSMC301</span>
+                  <h3 class="font-title text-title-md text-on-surface">Economics for Engineers</h3>
+                </div>
+                <span class="font-label text-label-md text-primary tabular-nums">75%</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-primary" style="width: 75%;"></div>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-md text-on-surface-variant tabular-nums">3 of 4 units</span>
+                  <span class="font-body text-body-md text-on-surface-variant tabular-nums">3.5 hrs/wk</span>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- Monthly Study Activity Overview -->
+        <section aria-labelledby="monthly-activity-heading" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 id="monthly-activity-heading" class="font-headline text-headline-md text-on-surface">Monthly study activity (December)</h2>
+              <p class="font-body text-body-md text-on-surface-variant tabular-nums">108.5 hrs total · 26 active days · Avg 4.1 hrs/day</p>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface-variant">Less</span>
+              <span class="w-4 h-4 rounded-sm bg-surface-container"></span>
+              <span class="w-4 h-4 rounded-sm bg-primary-soft"></span>
+              <span class="w-4 h-4 rounded-sm bg-secondary-soft"></span>
+              <span class="w-4 h-4 rounded-sm bg-primary"></span>
+              <span class="w-4 h-4 rounded-sm bg-secondary"></span>
+              <span class="font-label text-label-md text-on-surface-variant">More</span>
+            </div>
+          </header>
+
+          <!-- 4-Week Activity Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <div class="p-gutter-md rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface">Week 1</span>
+                <span class="font-mono text-mono-md text-primary tabular-nums">24.0 hrs</span>
+              </div>
+              <div class="grid grid-cols-7 gap-gutter-xs">
+                <span class="h-5 rounded-sm bg-primary-soft" title="3.0 hrs"></span>
+                <span class="h-5 rounded-sm bg-primary" title="4.0 hrs"></span>
+                <span class="h-5 rounded-sm bg-primary-soft" title="3.5 hrs"></span>
+                <span class="h-5 rounded-sm bg-primary" title="4.5 hrs"></span>
+                <span class="h-5 rounded-sm bg-primary-soft" title="3.0 hrs"></span>
+                <span class="h-5 rounded-sm bg-secondary" title="4.0 hrs"></span>
+                <span class="h-5 rounded-sm bg-surface-container" title="2.0 hrs"></span>
+              </div>
+            </div>
+
+            <div class="p-gutter-md rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface">Week 2</span>
+                <span class="font-mono text-mono-md text-primary tabular-nums">27.5 hrs</span>
+              </div>
+              <div class="grid grid-cols-7 gap-gutter-xs">
+                <span class="h-5 rounded-sm bg-primary" title="4.0 hrs"></span>
+                <span class="h-5 rounded-sm bg-primary" title="4.5 hrs"></span>
+                <span class="h-5 rounded-sm bg-primary-soft" title="3.5 hrs"></span>
+                <span class="h-5 rounded-sm bg-primary" title="4.0 hrs"></span>
+                <span class="h-5 rounded-sm bg-primary" title="4.5 hrs"></span>
+                <span class="h-5 rounded-sm bg-secondary" title="5.0 hrs"></span>
+                <span class="h-5 rounded-sm bg-secondary-soft" title="2.0 hrs"></span>
+              </div>
+            </div>
+
+            <div class="p-gutter-md rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface">Week 3</span>
+                <span class="font-mono text-mono-md text-primary tabular-nums">28.5 hrs</span>
+              </div>
+              <div class="grid grid-cols-7 gap-gutter-xs">
+                <span class="h-5 rounded-sm bg-primary" title="4.2 hrs"></span>
+                <span class="h-5 rounded-sm bg-primary-soft" title="3.8 hrs"></span>
+                <span class="h-5 rounded-sm bg-primary" title="4.5 hrs"></span>
+                <span class="h-5 rounded-sm bg-primary" title="4.0 hrs"></span>
+                <span class="h-5 rounded-sm bg-primary" title="4.5 hrs"></span>
+                <span class="h-5 rounded-sm bg-secondary" title="5.0 hrs"></span>
+                <span class="h-5 rounded-sm bg-secondary-soft" title="2.5 hrs"></span>
+              </div>
+            </div>
+
+            <div class="p-gutter-md rounded-md bg-surface border border-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface">Week 4 (Current)</span>
+                <span class="font-mono text-mono-md text-secondary tabular-nums">28.5 hrs</span>
+              </div>
+              <div class="grid grid-cols-7 gap-gutter-xs">
+                <span class="h-5 rounded-sm bg-primary" title="4.2 hrs"></span>
+                <span class="h-5 rounded-sm bg-primary-soft" title="3.8 hrs"></span>
+                <span class="h-5 rounded-sm bg-primary" title="4.5 hrs"></span>
+                <span class="h-5 rounded-sm bg-primary" title="4.0 hrs"></span>
+                <span class="h-5 rounded-sm bg-primary" title="4.5 hrs"></span>
+                <span class="h-5 rounded-sm bg-secondary" title="5.0 hrs"></span>
+                <span class="h-5 rounded-sm bg-secondary-soft" title="2.5 hrs"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('mobile-sidebar-backdrop');
+      const openBtn = document.getElementById('open-sidebar-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      // Week toggle data
+      const weekData = {
+        this: { total: '28.5 hrs', hours: [4.2, 3.8, 4.5, 4.0, 4.5, 5.0, 2.5] },
+        last: { total: '25.3 hrs', hours: [3.5, 3.2, 4.0, 3.8, 3.8, 4.5, 2.5] }
+      };
+
+      const totalEl = document.getElementById('kpi-weekly-hours');
+      const bars = document.querySelectorAll('#daily-bars-container > div');
+
+      document.querySelectorAll('.week-toggle-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const key = btn.dataset.week || 'this';
+          document.querySelectorAll('.week-toggle-btn').forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.classList.toggle('bg-primary', active);
+            b.classList.toggle('text-on-primary', active);
+            b.classList.toggle('text-on-surface-variant', !active);
+          });
+          const data = weekData[key];
+          if (data && totalEl) {
+            totalEl.textContent = data.total;
+            bars.forEach(function (col, i) {
+              const h = data.hours[i] || 0;
+              const pct = Math.min(100, Math.round((h / 6) * 100));
+              const label = col.querySelector('.bar-label');
+              const fill = col.querySelector('.bar-fill');
+              if (label) label.textContent = h.toFixed(1) + 'h';
+              if (fill) fill.style.height = pct + '%';
+            });
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

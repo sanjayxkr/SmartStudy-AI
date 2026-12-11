@@ -1,0 +1,729 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartStudy — Student Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0c4532caa82cef2a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#004AC6',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#EEEFFF',
+        'primary-soft': '#EEF0FF',
+        'on-primary-soft': '#002A78',
+        'secondary': '#712AE2',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#8A4CFC',
+        'on-secondary-container': '#FFFBFF',
+        'secondary-soft': '#F7EDFF',
+        'on-secondary-soft': '#3F008E',
+        'tertiary': '#4338D9',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#5D55F3',
+        'on-tertiary-container': '#F2EEFF',
+        'background': '#FFFFFF',
+        'on-background': '#0B1C30',
+        'surface': '#F8F9FF',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E5EEFF',
+        'surface-container-high': '#DCE9FF',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#DFE1F4',
+        'on-surface-variant': '#434655',
+        'outline': '#737686',
+        'outline-variant': '#C3C6D7',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#002109',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#2F1500',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Mobile Backdrop -->
+    <div id="mobile-sidebar-backdrop" class="fixed inset-0 bg-on-surface/40 z-30 lg:hidden hidden" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="app-sidebar" aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-40 w-64 min-h-screen bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between p-gutter-lg transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <a href="#dashboard" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+            </span>
+            <span class="flex flex-col">
+              <span class="font-headline text-title-lg text-on-surface leading-none">SmartStudy</span>
+              <span class="font-label text-label-md text-secondary">AI Study Planner</span>
+            </span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Nav Links (from Component Kit: list-interactive) -->
+        <nav aria-label="Main menu">
+          <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="flex flex-col gap-gutter-xs">
+            <li>
+              <a href="#dashboard" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-soft text-on-primary-soft font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+                <span data-design-text-token="label-lg">Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="#subjects" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+                <span data-design-text-token="label-lg">My Subjects</span>
+              </a>
+            </li>
+            <li>
+              <a href="#ai-timetable" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-secondary-soft hover:text-on-secondary-soft font-label text-label-lg transition-colors duration-state-change">
+                <span class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">auto_awesome</span>
+                  <span data-design-text-token="label-lg">AI Timetable</span>
+                </span>
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-xs rounded-full bg-secondary-soft text-on-secondary-soft font-label text-label-md tabular-nums">
+                  <span data-design-text-token="label-md">4</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="#daily-tasks" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">task_alt</span>
+                <span data-design-text-token="label-lg">Daily Tasks</span>
+              </a>
+            </li>
+            <li>
+              <a href="#progress-tracker" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">trending_up</span>
+                <span data-design-text-token="label-lg">Progress Tracker</span>
+              </a>
+            </li>
+            <li>
+              <a href="#exam-countdown" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_upcoming</span>
+                <span data-design-text-token="label-lg">Exam Countdown</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Student Profile Footer -->
+      <div class="pt-gutter-md border-t border-outline-variant flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-full bg-secondary-soft text-on-secondary-soft flex items-center justify-center font-label text-label-lg shrink-0">
+          SK
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-lg text-on-surface">Sanjay Kumar</span>
+          <span class="font-body text-body-md text-on-surface-variant">B.Tech CSE · Sem 3</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Mobile Sticky Header -->
+      <header class="lg:hidden sticky top-0 z-20 bg-surface-container-lowest border-b border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="open-sidebar-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <span class="font-headline text-title-lg text-on-surface">SmartStudy</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-full bg-secondary-soft text-on-secondary-soft flex items-center justify-center font-label text-label-md">SK</span>
+        </div>
+      </header>
+
+      <main class="flex-1 w-full max-w-7xl mx-auto p-gutter-md md:p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Welcome Section -->
+        <section aria-labelledby="welcome-heading" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="font-label text-label-md text-on-surface-variant">Odd Semester · Week 12</span>
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary-soft text-on-secondary-soft font-label text-label-md">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-md">AI Plan Ready</span>
+              </span>
+            </div>
+            <h1 id="welcome-heading" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">Good Morning, Sanjay!</h1>
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty">You have 4 study blocks scheduled today and 3 semester exams coming up. Starting with Data Structures keeps you ahead of Monday&#39;s test.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+            <button id="ai-rebalance-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-secondary-soft text-on-secondary-soft rounded font-label text-label-lg hover:bg-surface-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-lg">Optimize schedule</span>
+            </button>
+            <button id="focus-session-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-primary text-on-primary rounded font-label text-label-lg hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">play_circle</span>
+              <span data-design-text-token="label-lg">Start focus session</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Active Focus Timer Banner (Hidden by default, toggled via Start focus session) -->
+        <section id="focus-banner" hidden aria-live="polite" class="bg-primary-soft border border-primary rounded-lg p-gutter-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-on-primary-soft" aria-hidden="true">timer</span>
+            <div class="flex flex-col">
+              <span class="font-title text-title-md text-on-primary-soft">Deep Focus: CS301 Trees &amp; Graphs</span>
+              <span class="font-body text-body-md text-on-primary-soft">25:00 Pomodoro block active · Stay in flow</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span id="focus-timer-display" class="font-mono text-title-lg text-on-primary-soft tabular-nums">25:00</span>
+            <button id="stop-focus-btn" type="button" class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">End session</button>
+          </div>
+        </section>
+
+        <!-- Top KPI Metrics Grid (Today's study hours, Completed tasks, Overall study progress) -->
+        <section aria-label="Study overview metrics" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- Today's Study Hours -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Today&#39;s study hours</h2>
+                <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">4.5 hrs</p>
+              </div>
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary-soft text-on-primary-soft shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">schedule</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Daily target: 6.0 hrs</span>
+              <span class="font-label text-label-md text-success tabular-nums shrink-0" data-design-text-token="label-md">+1.0 hr vs avg</span>
+            </div>
+          </article>
+
+          <!-- Completed Tasks -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Completed tasks</h2>
+                <p id="completed-tasks-value" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">18 / 24</p>
+              </div>
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-success-container text-on-success-container shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">6 tasks remaining this week</span>
+              <span id="completed-tasks-rate" class="font-label text-label-md text-primary tabular-nums shrink-0" data-design-text-token="label-md">75% done</span>
+            </div>
+          </article>
+
+          <!-- Overall Study Progress -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Overall study progress</h2>
+                <p id="study-progress-value" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">78%</p>
+              </div>
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-secondary-soft text-on-secondary-soft shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">trending_up</span>
+              </span>
+            </header>
+            <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+              <div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+                <div id="study-progress-bar" class="h-full rounded-full bg-secondary transition-all duration-surface-enter" style="width: 78%;"></div>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Weekly target: 36 hrs</span>
+                <span class="font-label text-label-md text-secondary tabular-nums" data-design-text-token="label-md">7.5 hrs left</span>
+              </div>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- Middle Grid: Today's Study Schedule (2 cols) + Upcoming Exams (1 col) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start">
+
+          <!-- Today's Study Schedule -->
+          <section aria-labelledby="schedule-heading" class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 id="schedule-heading" class="font-headline text-headline-md text-on-surface">Today&#39;s study schedule</h2>
+                <p class="font-body text-body-md text-on-surface-variant">Friday, Dec 11 · Prioritized by exam proximity</p>
+              </div>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-soft text-on-primary-soft font-label text-label-md tabular-nums">
+                4h 45m planned
+              </span>
+            </header>
+
+            <ul id="schedule-list" class="flex flex-col gap-gutter-sm">
+              <!-- Block 1 (Completed) -->
+              <li class="schedule-item flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-surface border border-outline-variant">
+                <div class="flex items-start sm:items-center gap-gutter-md">
+                  <button type="button" aria-pressed="true" aria-label="Mark CS301 block incomplete" class="toggle-task-btn mt-1 sm:mt-0 w-6 h-6 rounded-sm bg-success text-on-success flex items-center justify-center shrink-0 transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                  </button>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <span class="font-mono text-mono-md text-primary tabular-nums">09:30 – 11:00</span>
+                      <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-soft text-on-primary-soft font-label text-label-md">CS301</span>
+                    </div>
+                    <span class="task-title font-title text-title-md text-on-surface-variant line-through">Data Structures: Binary Search Trees &amp; AVL Rotations</span>
+                  </div>
+                </div>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="self-start sm:self-center inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md shrink-0">
+                  <span data-design-text-token="label-md">Completed</span>
+                </span>
+              </li>
+
+              <!-- Block 2 (Active / Next Up) -->
+              <li class="schedule-item flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-surface-container-lowest border border-primary">
+                <div class="flex items-start sm:items-center gap-gutter-md">
+                  <button type="button" aria-pressed="false" aria-label="Mark CS302 block complete" class="toggle-task-btn mt-1 sm:mt-0 w-6 h-6 rounded-sm border-2 border-outline bg-surface-container-lowest text-on-success flex items-center justify-center shrink-0 hover:border-primary transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-md hidden" aria-hidden="true">check</span>
+                  </button>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <span class="font-mono text-mono-md text-primary tabular-nums">13:00 – 14:30</span>
+                      <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-soft text-on-secondary-soft font-label text-label-md">CS302</span>
+                    </div>
+                    <span class="task-title font-title text-title-md text-on-surface">Computer Organization: Pipelining &amp; Cache Mapping</span>
+                  </div>
+                </div>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="self-start sm:self-center inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary-soft text-on-secondary-soft font-label text-label-md shrink-0">
+                  <span data-design-text-token="label-md">Next up</span>
+                </span>
+              </li>
+
+              <!-- Block 3 -->
+              <li class="schedule-item flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant">
+                <div class="flex items-start sm:items-center gap-gutter-md">
+                  <button type="button" aria-pressed="false" aria-label="Mark MA301 block complete" class="toggle-task-btn mt-1 sm:mt-0 w-6 h-6 rounded-sm border-2 border-outline bg-surface-container-lowest text-on-success flex items-center justify-center shrink-0 hover:border-primary transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-md hidden" aria-hidden="true">check</span>
+                  </button>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">16:00 – 17:15</span>
+                      <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-soft text-on-primary-soft font-label text-label-md">MA301</span>
+                    </div>
+                    <span class="task-title font-title text-title-md text-on-surface">Engineering Mathematics: Laplace Transforms Practice</span>
+                  </div>
+                </div>
+                <span class="self-start sm:self-center inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-md shrink-0">
+                  AI Scheduled
+                </span>
+              </li>
+
+              <!-- Block 4 -->
+              <li class="schedule-item flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant">
+                <div class="flex items-start sm:items-center gap-gutter-md">
+                  <button type="button" aria-pressed="false" aria-label="Mark EC301 block complete" class="toggle-task-btn mt-1 sm:mt-0 w-6 h-6 rounded-sm border-2 border-outline bg-surface-container-lowest text-on-success flex items-center justify-center shrink-0 hover:border-primary transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-md hidden" aria-hidden="true">check</span>
+                  </button>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">19:30 – 20:30</span>
+                      <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-soft text-on-secondary-soft font-label text-label-md">EC301</span>
+                    </div>
+                    <span class="task-title font-title text-title-md text-on-surface">Analog &amp; Digital Electronics: Op-Amp &amp; K-Map Drill</span>
+                  </div>
+                </div>
+                <span class="self-start sm:self-center inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-md shrink-0">
+                  Spaced Rep
+                </span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Upcoming Exams -->
+          <section aria-labelledby="exams-heading" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 id="exams-heading" class="font-headline text-headline-md text-on-surface">Upcoming exams</h2>
+                <p class="font-body text-body-md text-on-surface-variant">End-semester schedule</p>
+              </div>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-warning-container text-on-warning-container">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_upcoming</span>
+              </span>
+            </header>
+
+            <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="flex flex-col gap-gutter-sm">
+              <li class="flex flex-col gap-gutter-sm p-gutter-md bg-surface border border-outline-variant rounded-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-md text-on-surface-variant" data-design-text-token="mono-md">CS302</span>
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md tabular-nums">
+                    <span data-design-text-token="label-md">In 3 days</span>
+                  </span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-title text-title-md text-on-surface text-balance" data-design-text-token="title-md">Computer Organization</span>
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Mon, Dec 14 · 09:30 AM · Block C-204</span>
+                </div>
+              </li>
+
+              <li class="flex flex-col gap-gutter-sm p-gutter-md bg-surface border border-outline-variant rounded-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-md text-on-surface-variant" data-design-text-token="mono-md">CS301</span>
+                  <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-soft text-on-primary-soft font-label text-label-md tabular-nums">
+                    In 6 days
+                  </span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-title text-title-md text-on-surface text-balance" data-design-text-token="title-md">Data Structures and Algorithms</span>
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Thu, Dec 17 · 02:00 PM · Main Hall</span>
+                </div>
+              </li>
+
+              <li class="flex flex-col gap-gutter-sm p-gutter-md bg-surface border border-outline-variant rounded-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-md text-on-surface-variant" data-design-text-token="mono-md">MA301</span>
+                  <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary-soft text-on-secondary-soft font-label text-label-md tabular-nums">
+                    In 10 days
+                  </span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-title text-title-md text-on-surface text-balance" data-design-text-token="title-md">Engineering Mathematics</span>
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Mon, Dec 21 · 10:00 AM · LH-102</span>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+        </div>
+
+        <!-- Subject Cards Section -->
+        <section aria-labelledby="subjects-heading" class="flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 id="subjects-heading" class="font-headline text-headline-md text-on-surface">Subject-wise progress</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Syllabus mastery and weekly hours across enrolled courses</p>
+            </div>
+            <a href="#subjects" class="font-label text-label-lg text-primary hover:underline shrink-0 whitespace-nowrap">View all courses</a>
+          </header>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+            <!-- Subject 1 -->
+            <a href="#cs301" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-md text-primary" data-design-text-token="mono-md">CS301</span>
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Data Structures and Algorithms</h3>
+                </div>
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary-soft text-on-primary-soft shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">code</span>
+                </span>
+              </header>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface-variant">Mastery</span>
+                  <span class="font-label text-label-md text-primary tabular-nums">84%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-primary" style="width: 84%;"></div>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">9.5 hrs · 2 units left</p>
+              </div>
+            </a>
+
+            <!-- Subject 2 -->
+            <a href="#cs302" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md hover:border-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary transition-colors duration-state-change ease-state-change">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-md text-secondary" data-design-text-token="mono-md">CS302</span>
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Computer Organization</h3>
+                </div>
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-secondary-soft text-on-secondary-soft shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">memory</span>
+                </span>
+              </header>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface-variant">Mastery</span>
+                  <span class="font-label text-label-md text-secondary tabular-nums">68%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-secondary" style="width: 68%;"></div>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">8.0 hrs · Exam Mon</p>
+              </div>
+            </a>
+
+            <!-- Subject 3 -->
+            <a href="#ma301" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-md text-primary" data-design-text-token="mono-md">MA301</span>
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Engineering Mathematics</h3>
+                </div>
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary-soft text-on-primary-soft shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">functions</span>
+                </span>
+              </header>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface-variant">Mastery</span>
+                  <span class="font-label text-label-md text-primary tabular-nums">76%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-primary" style="width: 76%;"></div>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">6.5 hrs · Tutorial Fri</p>
+              </div>
+            </a>
+
+            <!-- Subject 4 -->
+            <a href="#ec301" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md hover:border-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary transition-colors duration-state-change ease-state-change">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-md text-secondary" data-design-text-token="mono-md">EC301</span>
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Analog and Digital Electronics</h3>
+                </div>
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-secondary-soft text-on-secondary-soft shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">developer_board</span>
+                </span>
+              </header>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface-variant">Mastery</span>
+                  <span class="font-label text-label-md text-secondary tabular-nums">72%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-secondary" style="width: 72%;"></div>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">5.5 hrs · Lab viva Thu</p>
+              </div>
+            </a>
+
+            <!-- Subject 5 -->
+            <a href="#hs301" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-md text-primary" data-design-text-token="mono-md">HS301</span>
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Economics for Engineers</h3>
+                </div>
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary-soft text-on-primary-soft shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance</span>
+                </span>
+              </header>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface-variant">Mastery</span>
+                  <span class="font-label text-label-md text-primary tabular-nums">91%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-primary" style="width: 91%;"></div>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">4.0 hrs · On track</p>
+              </div>
+            </a>
+
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('mobile-sidebar-backdrop');
+      const openBtn = document.getElementById('open-sidebar-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      // Focus session banner toggle
+      const focusBtn = document.getElementById('focus-session-btn');
+      const focusBanner = document.getElementById('focus-banner');
+      const stopFocusBtn = document.getElementById('stop-focus-btn');
+      const timerDisplay = document.getElementById('focus-timer-display');
+      let timerInterval = null;
+      let secondsLeft = 25 * 60;
+
+      function formatTime(secs) {
+        const m = String(Math.floor(secs / 60)).padStart(2, '0');
+        const s = String(secs % 60).padStart(2, '0');
+        return m + ':' + s;
+      }
+
+      if (focusBtn && focusBanner) {
+        focusBtn.addEventListener('click', function () {
+          focusBanner.hidden = false;
+          if (!timerInterval) {
+            secondsLeft = 25 * 60;
+            timerDisplay.textContent = formatTime(secondsLeft);
+            timerInterval = setInterval(function () {
+              if (secondsLeft > 0) {
+                secondsLeft -= 1;
+                timerDisplay.textContent = formatTime(secondsLeft);
+              } else {
+                clearInterval(timerInterval);
+                timerInterval = null;
+              }
+            }, 1000);
+          }
+        });
+      }
+
+      if (stopFocusBtn && focusBanner) {
+        stopFocusBtn.addEventListener('click', function () {
+          focusBanner.hidden = true;
+          if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+          }
+        });
+      }
+
+      // Interactive task toggle in Today's study schedule
+      const baseCompleted = 17;
+      const totalTasks = 24;
+      const taskButtons = document.querySelectorAll('.toggle-task-btn');
+      const completedValueEl = document.getElementById('completed-tasks-value');
+      const completedRateEl = document.getElementById('completed-tasks-rate');
+
+      function updateMetrics() {
+        let checkedToday = 0;
+        taskButtons.forEach(function (btn) {
+          if (btn.getAttribute('aria-pressed') === 'true') checkedToday += 1;
+        });
+        const totalDone = baseCompleted + checkedToday;
+        const pct = Math.round((totalDone / totalTasks) * 100);
+        if (completedValueEl) completedValueEl.textContent = totalDone + ' / ' + totalTasks;
+        if (completedRateEl) completedRateEl.textContent = pct + '% done';
+      }
+
+      taskButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const isPressed = btn.getAttribute('aria-pressed') === 'true';
+          const next = !isPressed;
+          btn.setAttribute('aria-pressed', String(next));
+          const icon = btn.querySelector('.material-symbols-outlined');
+          const row = btn.closest('.schedule-item');
+          const title = row ? row.querySelector('.task-title') : null;
+
+          if (next) {
+            btn.classList.remove('border-2', 'border-outline', 'bg-surface-container-lowest');
+            btn.classList.add('bg-success');
+            if (icon) icon.classList.remove('hidden');
+            if (title) title.classList.add('line-through', 'text-on-surface-variant');
+          } else {
+            btn.classList.add('border-2', 'border-outline', 'bg-surface-container-lowest');
+            btn.classList.remove('bg-success');
+            if (icon) icon.classList.add('hidden');
+            if (title) title.classList.remove('line-through', 'text-on-surface-variant');
+          }
+          updateMetrics();
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
