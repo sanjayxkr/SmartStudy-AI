@@ -137,7 +137,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
   const totalUnits = subjects.reduce((acc, s) => acc + s.totalUnits, 0);
   const completedUnits = subjects.reduce((acc, s) => acc + s.completedUnits, 0);
-  const overallProgress = totalUnits > 0 ? Math.max(78, Math.round((completedUnits / totalUnits) * 100)) : 78;
+  const overallProgress = totalUnits > 0 ? Math.round((completedUnits / totalUnits) * 100) : 0;
 
   const upcomingExams = exams
     .filter((e) => e.status === 'upcoming')
